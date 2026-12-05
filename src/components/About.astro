@@ -1,59 +1,40 @@
 ---
-import { type Lang } from "@/i18n"
-
-type Props = { lang: Lang }
-const { lang } = Astro.props
+import { getEntry, getCollection } from 'astro:content'
+import { SITE } from '@/consts'
+import { Content as BackgroundZh } from '@/copy/background.zh.md'
+import { Content as BackgroundEn } from '@/copy/background.en.md'
+import { Content as ContactZh } from '@/copy/contact.zh.md'
+import { Content as ContactEn } from '@/copy/contact.en.md'
+import { type Lang, blogHref, postHref } from '@/i18n'
+const author = (await getEntry('authors', SITE.authorId))!
+type Props = {lang:Lang}
+const {lang}=Astro.props, zh=lang==='zh', prefix=zh?'/zh':''
+const Background = zh ? BackgroundZh : BackgroundEn
+const Contact = zh ? ContactZh : ContactEn
+const previewItems=zh&&process.env.BLOG_READING_PREVIEW_DIR ? (await getCollection('readingPreview')).sort((a,b)=>a.data.order-b.data.order) : []
+const selected=(await getEntry('blog',`diploma-futures-${lang}`))!
+const projects=zh?[
+  {id:'session-os',name:'Session OS · 让中断的工作接得上',status:'主要案例 · 本地研究与原型',stage:'已有本地检索与来源查看原型；自动整理与执行仍待验证。',intro:'AI 对话越来越多，真正难找的往往是：当时为什么这么决定，现在该从哪里继续？',focus:'我从自己的多会话工作出发，梳理问题、设计续接流程，并借助 AI 推进原型。把决定、成果和原始对话联系起来，是这个项目的核心。',result:'先验证“找到相关工作 → 看懂当前状态 → 回到来源核对 → 决定怎样继续”。案例页写了具体场景、已有能力，以及仍未解决的问题。',link:`${prefix}/projects/session-os`,linkText:'阅读 Session OS 案例'},
+  {id:'yuanshu',name:'元枢 · HOLONA',status:'正在推进 · 产品探索',stage:'从 Amazon 经营异常的只读诊断与决策建议切入。',intro:'把电商经营里分散的异常，整理成有依据、可讨论和审批的下一步建议。',focus:'这是我把过去经营经验带入 AI 产品的一条线索。我关注问题定义、产品设计和原型推进：一条建议为什么成立，经营者需要看到什么才能作出判断？',result:'目前围绕广告、库存、价格与 Listing 等场景探索。产品的方向和阶段性进展在这里简要记录；枢机则保留我的个人写作与思考。',link:'#elsewhere',linkText:'交流元枢与经营工作流'},
+  {id:'journal',name:'枢机 · 个人刊物',status:'持续维护',intro:'我的个人主页，也是文章与独立短观点的长期存放处。',focus:'这里把写作、项目和兴趣联系起来。你可以先读文章，再看看这些判断从什么经历里生长出来，以及我正在把哪些想法做成东西。',result:'已有文章、随想、专题、搜索与 RSS。元枢和 Session OS 是我的实践，枢机是我整理、表达和修订个人判断的地方。',link:blogHref(lang),linkText:'浏览文章',source:SITE.repository},
+]:[
+  {id:'session-os',name:'Session OS · Picking up interrupted work',status:'Featured case · Local research & prototypes',stage:'Local search and source inspection exist. Automated organization and execution still need validation.',intro:'As AI conversations accumulate, the hard questions are often: why did we make that decision, and where should we resume?',focus:'Starting from my own work across conversations, I define the problem, design the recovery flow, and use AI to help build prototypes. The core is connecting decisions and artifacts to their original conversations.',result:'The first flow to validate is finding relevant work, understanding its state, checking the sources, and deciding how to continue. The case covers the scenario, existing capabilities, and unresolved questions.',link:`${prefix}/projects/session-os`,linkText:'Read the Session OS case'},
+  {id:'yuanshu',name:'元枢 · HOLONA',status:'In progress · Product exploration',stage:'Starting with read-only diagnosis and decision support for Amazon operations.',intro:'Turn scattered operational exceptions into grounded next-step proposals that people can discuss and approve.',focus:'This brings my e-commerce experience into an AI product. My focus is problem definition, product design, and prototyping: why does a recommendation hold, and what does an operator need to judge it?',result:'I’m exploring advertising, inventory, pricing, and listing scenarios. This page briefly records the direction and progress; The Seam remains a home for my personal writing and thinking.',link:'#elsewhere',linkText:'Discuss HOLONA and operational workflows'},
+  {id:'journal',name:'The Seam · A personal journal',status:'Ongoing',intro:'My personal homepage and a lasting home for articles and independent short observations.',focus:'The site connects writing, projects, and interests. You can start with an article, explore the experience behind its ideas, and see which questions I’m turning into things.',result:'Articles, thoughts, topics, search, and RSS are in place. HOLONA and Session OS are practical explorations; The Seam is where I develop, express, and revise my own judgments.',link:blogHref(lang),linkText:'Browse articles',source:SITE.repository},
+]
 ---
-
-<prose-content>
-  {lang === "zh" ? (
-    <>
-      <h1>关于</h1>
-      <p>我有个毛病:外面变得越快,我越得把某件事彻底搞清楚,才睡得着觉。</p>
-      <p>
-        别人说"这次不一样了",我第一反应不是兴奋,是难受——到底哪里不一样?变了多少?数据真这么说吗?这种悬空的感觉我受不了。所以我钻进数据里,把一件事到底发生了什么弄明白,钉死。「枢」是门轴:世界在转,我想知道它到底绕着什么转。把那个轴找出来,我自己才站得稳一点。
-      </p>
-      <p>
-        这里的文章基本都是这么写出来的。每一篇都会给一个明确的判断,有时候听着像暴论——但底下都垫着数据,不是情绪。
-      </p>
-      <p>
-        我不写那种"某种程度上有其合理性"的文章。那不是分析,是买保险。想清楚了我才发,发了就把话说死;对就对,错就认。
-      </p>
-      <p>
-        如果你也老觉得脚下的地在晃,想找几块还算结实的石头踩——进来坐。订阅 <a href="/zh/rss.xml">RSS</a>,或读 <a href="/about">English</a>。
-      </p>
-    </>
-  ) : (
-    <>
-      <h1>About</h1>
-      <p>
-        I've got a tic: the faster the world outside moves, the more I need to
-        get one thing completely straight before I can sleep.
-      </p>
-      <p>
-        When someone says "this time it's different," my first reaction isn't
-        excitement — it's unease. Different how? By how much? Is that really
-        what the data says? I can't stand that floating feeling. So I dig into
-        the data until I know what actually happened, and I nail it down. 枢
-        means the pivot of a door: the world turns, and I want to know what it's
-        turning around. Find that pivot, and I stand a little steadier myself.
-      </p>
-      <p>
-        That's how almost everything here gets written. Every piece lands a
-        definite call — sometimes it sounds like a hot take, but there's always
-        data under it, not mood.
-      </p>
-      <p>
-        I don't write the "there's arguably some merit to it" kind of piece.
-        That's not analysis, it's buying insurance. I post only once I've
-        thought it through, and then I say it flat out: right is right, and if
-        I'm wrong I'll own it.
-      </p>
-      <p>
-        If the ground under you always feels like it's shifting, and you want a
-        few solid stones to stand on — pull up a chair. Subscribe via
-        <a href="/rss.xml"> RSS</a>, or read in <a href="/zh/about">中文</a>.
-      </p>
-    </>
-  )}
-</prose-content>
+<div class="about-page">
+  <header class="about-intro"><p class="eyebrow">{zh?'关于作者':'About the author'}</p><h1>{zh?`你好，我是 ${author.data.name}。`:`Hello, I’m ${author.data.name}.`}</h1><p class="lead">{zh?'我关心技术怎样改变人的选择，也喜欢把遇到的问题写下来、做成小工具。':'I’m interested in how technology changes our choices. I also like turning questions into writing and small tools.'}</p><p>{zh?'目前在推进元枢（HOLONA）和 Session OS，关注 AI 怎样参与经营判断、怎样帮助人接着完成工作。「枢机」是我的个人刊物，收录文章、随想和这些实践中的观察。':'I’m working on HOLONA and Session OS, exploring AI in operational decisions and in resuming ongoing work. The Seam is my personal journal, collecting articles, thoughts, and observations from these explorations.'}</p><nav aria-label={zh?'作者介绍分区':'About sections'}><a href="#background">{zh?'经历':'Background'}</a><a href="#writing">{zh?'写作':'Writing'}</a><a href="#work">{zh?'项目':'Projects'}</a><a href="#interests">{zh?'兴趣与偏好':'Interests'}</a><a href="#elsewhere">{zh?'找到我':'Contact'}</a></nav></header>
+  <section id="background" aria-labelledby="background-title"><h2 id="background-title">{zh?'做过的事，与现在的方向':'Past work and current direction'}</h2><div class="profile-copy"><Background /></div></section>
+  <section id="writing" aria-labelledby="writing-title"><h2 id="writing-title">{zh?'我在写什么':'What I write about'}</h2><p>{zh?'我常从一个具体问题往外想：文凭承诺了什么，AI 替人操作以后价值怎样计算，语言和分类又怎样影响我们看见的世界。':'I often start with a concrete question: what a credential promises, how to measure value when AI takes over an operation, or how language and categories shape what we see.'}</p><article class="work"><p class="eyebrow">{zh?'从这篇开始 · 教育与工作':'Start here · Education and work'}</p><h3><a href={postHref(lang,'diploma-futures')}>{selected.data.title}</a></h3><p>{zh?'把文凭看作一份关于未来的承诺，讨论教育、就业与 AI 的变化。这篇文章呈现了我喜欢的一种写法：拆开一个习以为常的概念，看看它成立的条件。':'An examination of credentials as promises about the future, and of changes in education, employment, and AI. It reflects an approach I enjoy: unpacking a familiar idea and asking what makes it hold.'}</p><a class="text-link" href={postHref(lang,'diploma-futures')}>{zh?'阅读文章':'Read the article'} →</a></article>{previewItems.length>0&&<div class="draft-reading"><p class="eyebrow">正在整理 · 本地候选稿</p><ul>{previewItems.map(item=><li><a href={`/zh/preview/reading/${item.id}/`}>{item.data.title}</a><span>{item.data.layout==='thought'?'随想':'文章'} · 尚未正式发表</span></li>)}</ul><a class="text-link" href="/zh/preview/reading/">浏览全部本地选稿 →</a></div>}</section>
+  <section id="work" aria-labelledby="work-title"><h2 id="work-title">{zh?'把问题做成东西':'Turning questions into things'}</h2><p class="section-intro">{zh?'这些项目里，我关注问题定义、交互和结果验收，也借助 AI 推进实现。下面是一个主要案例，以及两项正在持续推进的工作。':'In these projects I focus on defining the problem, shaping interactions, and checking results, with AI helping me build. Here is a featured case and two ongoing projects.'}</p>{projects.map(project=><article class="work" id={`project-${project.id}`}><p class="eyebrow">{project.status}</p><h3>{project.name}</h3><p>{project.intro}</p>{project.stage&&<p class="project-stage">{project.stage}</p>}<details class="project-details"><summary>{zh?'做法与进展':'Approach & progress'}</summary><p>{project.focus}</p><p>{project.result}</p></details>{project.link&&<div class="work-links"><a href={project.link}>{project.linkText} →</a>{project.source&&<a href={project.source}>{zh?'源码与改动记录':'Source and change history'} ↗</a>}</div>}</article>)}</section>
+  <section id="interests" aria-labelledby="interests-title"><h2 id="interests-title">{zh?'持续好奇的事':'Questions I keep returning to'}</h2><p>{zh?'语言怎样传达没有说出口的意图？知道一个道理，为什么未必能据此行动？游戏里的规则又怎样改变选择？这些问题在我的讨论、写作和实践中反复出现。':'How does language carry intentions we leave unsaid? Why doesn’t understanding an idea always lead to acting on it? How do rules in games change our choices? These questions recur in my conversations, writing, and experiments.'}</p><div class="interest-links"><a href={`${prefix}/interests#maps`}>{zh?'语言与表达':'Language & expression'}<span>{zh?'从念头到文字':'From thoughts to words'}</span></a><a href={`${prefix}/interests#knowing-and-doing`}>{zh?'知道与行动':'Knowing & doing'}<span>{zh?'思想怎样影响判断':'How ideas shape judgment'}</span></a><a href={`${prefix}/interests#ftl`}>{zh?'游戏与规则':'Games & rules'}<span>{zh?'选择怎样被塑造':'How choices take shape'}</span></a></div><a class="text-link" href={`${prefix}/interests`}>{zh?'翻翻我的兴趣簿':'Browse my interests'} →</a></section>
+  <section class="now" aria-labelledby="now-title"><p class="eyebrow">{zh?'近况 · 2026 年 10 月':'Now · October 2026'}</p><h2 id="now-title">{zh?'让实践和表达慢慢连起来':'Connecting practice and expression'}</h2><p>{zh?'最近一边推进元枢和 Session OS 的原型与问题梳理，一边整理文章、建设这个个人主页。我希望读者既能看到我的判断，也能顺着案例理解这些判断来自哪里。':'Alongside problem definition and prototyping for HOLONA and Session OS, I’m organizing manuscripts and building this homepage. I want readers to see my judgments and use the cases to understand where they come from.'}</p></section>
+  <section id="elsewhere" aria-labelledby="elsewhere-title"><h2 id="elsewhere-title">{zh?'交流与联系':'Contact'}</h2><div class="profile-copy"><Contact /></div><p class="contact-note">{zh?'合作联系可发至元枢现有公开邮箱；文章和项目讨论也可以从这里开始。':'For collaboration, use HOLONA’s existing public inbox. Writing and project conversations are welcome there too.'}</p><div class="work-links"><a href="mailto:hello@holona.io">{zh?'元枢合作邮箱':'HOLONA contact'} · hello@holona.io ↗</a>{author.data.socials?.github&&<a href={author.data.socials.github}>GitHub ↗</a>}<a href={`${prefix}/subscribe`}>{zh?'订阅文章与随想':'Follow articles and thoughts'} →</a></div></section>
+</div>
+<style>
+  .about-page {max-width:760px;}.eyebrow,nav,.text-link,.work-links,.project-details summary {font-family:var(--font-sans);font-size:13px;}.eyebrow {color:var(--accent);}h1 {font-size:clamp(32px,4vw,46px);line-height:1.4;margin-block:18px 24px;}p,dd {font-size:16px;line-height:1.95;color:var(--muted-foreground);}.lead {font-size:clamp(20px,2.1vw,24px);color:var(--foreground);margin-bottom:20px;}nav {display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:28px;}.about-intro {padding-bottom:36px;}section {padding-block:34px;border-top:1px solid var(--border);}h2 {font-size:27px;line-height:1.5;margin-bottom:20px;}h3 {font-size:23px;line-height:1.6;margin-block:14px;}h3 a {color:var(--foreground);}.questions {display:grid;gap:24px;}dt {font-size:18px;line-height:1.6;margin-bottom:8px;}dd {margin:0;font-size:15px;}.work {padding-top:26px;}.work+.work {margin-top:28px;border-top:1px solid var(--border);}.work p {font-size:15px;}.text-link {display:inline-block;margin-top:18px;}.work-links {display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:20px;}section>p+p {margin-top:18px;}.now {padding:26px;background:var(--muted);border:1px solid var(--border);margin-block:8px 34px;}.now h2 {margin-block:12px 16px;font-size:23px;}.work .project-stage {font-family:var(--font-sans);font-size:12px;margin-top:12px;line-height:1.8;} .project-details {margin-top:16px;}.project-details summary {cursor:pointer;color:var(--accent);width:fit-content;}.project-details p {margin-top:14px;}.draft-reading {border-top:1px solid var(--border);margin-top:28px;padding-top:24px;}.draft-reading ul {list-style:none;padding:0;}.draft-reading li {margin-top:18px;font-size:16px;line-height:1.7;}.draft-reading span {display:block;font-size:14px;color:var(--muted-foreground);margin-top:6px;}
+  .profile-copy :global(p),.profile-copy :global(li) {font-size:16px;line-height:1.95;color:var(--muted-foreground);}.profile-copy :global(p+p),.profile-copy :global(ul) {margin-top:16px;}.profile-copy :global(ul) {list-style:disc;padding-left:24px;margin-bottom:16px;}.profile-copy :global(li+li) {margin-top:10px;}.interest-links {display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:22px;}.interest-links a {font-size:16px;}.interest-links span {display:block;font-family:var(--font-sans);font-size:12px;color:var(--muted-foreground);margin-top:6px;}
+  @media(max-width:600px) {section {padding-block:28px;}.now {padding:20px;}h2 {font-size:24px;}}
+  @media print {nav {display:none;}.now {break-inside:avoid;}}
+</style>

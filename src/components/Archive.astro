@@ -1,0 +1,149 @@
+---
+import BlogCard from "@/components/BlogCard.astro"
+import { postDescription, getPosts, postSlug } from "@/lib/content"
+import { dossierFor, dossierCatalog } from "@/lib/dossiers"
+import { type Lang, postHref } from "@/i18n"
+type Props = { lang: Lang; searchPage?: boolean }
+const { lang, searchPage = false } = Astro.props, zh = lang === 'zh'
+const posts = [...await getPosts('zh'), ...await getPosts('en')].sort((a,b) => b.data.date.getTime() - a.data.date.getTime())
+const years = [...new Set(posts.map(post => String(post.data.date.getUTCFullYear())))].sort().reverse()
+const topics = dossierCatalog.filter(topic => posts.some(post => dossierFor(post.data.dossier)?.slug === topic.slug))
+const tags = [...new Set(posts.flatMap(post => post.data.tags ?? []))].sort((a,b) => a.localeCompare(b, lang))
+const fallback = posts.map(post => ({ title:post.data.title, description:postDescription(post), tags:post.data.tags ?? [], text:'', date:post.data.date.toISOString(), year:String(post.data.date.getUTCFullYear()), kind:post.data.kind, lang:post.data.lang, topic:dossierFor(post.data.dossier)?.slug ?? '', url:postHref(post.data.lang, postSlug(post)) }))
+---
+<section class="archive" data-lang={lang} data-search-page={searchPage}>
+  <header class="page-heading"><p class="eyebrow">{zh ? '文章与随想' : 'Articles & thoughts'}</p><h1>{searchPage ? (zh ? '搜索文章与随想' : 'Search articles & thoughts') : (zh ? '文章' : 'Writing')}</h1><p>{zh ? '按兴趣慢慢读，也可以找回记得的那句话。' : 'Follow an interest, or find a sentence you remember.'}</p></header>
+  <p class="archive-link"><a href={zh ? '/zh/archive/' : '/archive/'}>{zh ? '按年份浏览文章与随想 →' : 'Browse all entries by year →'}</a></p>
+  <form class="filters" role="search" method="get">
+    <label class="search-label" for="archive-search">{zh ? '搜索标题、正文或关键词' : 'Search titles, text, or keywords'}</label>
+    <div class="search-field"><input type="search" id="archive-search" name="q" placeholder={zh ? '例如：文凭、ADP、工作' : 'For example: diploma, ADP, work'} autocomplete="off" /><button type="submit">{zh ? '搜索' : 'Search'} ↗</button></div>
+    <fieldset class="kind-options"><legend class="sr-only">{zh ? '内容类型' : 'Content type'}</legend>{[['articles',zh?'文章':'Articles'],['signal',zh?'随想':'Thoughts'],['all',zh?'全部':'All']].map(([value,label]) => <label><input type="radio" name="kind" value={value} checked={value === (searchPage ? 'all' : 'articles')} /><span>{label}</span></label>)}</fieldset>
+    <div class="topic-options"><label for="archive-topic">{zh ? '主题' : 'Topic'}</label><select id="archive-topic" name="topic"><option value="">{zh ? '全部主题' : 'All topics'}</option>{topics.map(topic => <option value={topic.slug}>{topic[lang].title}</option>)}</select></div>
+    <details class="more-filters"><summary>{zh ? '更多筛选' : 'More filters'}</summary><div>
+      {tags.length > 0 && <label for="archive-tag">{zh ? '标签' : 'Tag'}<select id="archive-tag" name="tag"><option value="">{zh ? '全部标签' : 'All tags'}</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>}
+      {years.length > 1 && <label for="archive-year">{zh ? '年份' : 'Year'}<select id="archive-year" name="year"><option value="">{zh ? '全部年份' : 'All years'}</option>{years.map(year => <option value={year}>{year}</option>)}</select></label>}
+      <label for="archive-language">{zh ? '语言' : 'Language'}<select id="archive-language" name="language"><option value="zh" selected={zh}>中文</option><option value="en" selected={!zh}>English</option><option value="all">{zh ? '全部语言' : 'All languages'}</option></select></label>
+    </div></details>
+  </form>
+  <noscript><p class="notice">{zh ? '搜索与筛选需要 JavaScript。你仍然可以浏览下面的文章。' : 'Search and filters need JavaScript. All articles below remain readable.'}</p></noscript>
+  <p id="search-notice" class="notice" hidden></p>
+  <div class="results-heading"><p id="archive-count" role="status" aria-live="polite">{zh ? `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length} 条内容` : `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length} pieces`}</p><button type="button" id="clear-filters" hidden>{zh ? '清除全部条件' : 'Clear all filters'}</button></div>
+  <div id="active-filters" aria-label={zh ? '已选条件' : 'Active filters'}></div>
+  <div id="archive-empty" hidden><h2>{zh ? '暂时没有找到匹配的内容。' : 'No matching pieces yet.'}</h2><p>{zh ? '试着换一个关键词，或移除上面的筛选条件。' : 'Try another keyword or remove a filter above.'}</p><button type="button" data-reset>{zh ? '重置筛选' : 'Reset filters'}</button></div>
+  <ul id="archive-list">{posts.map(post => <BlogCard post={post} lang={post.data.lang} searchable hidden={post.data.lang !== lang || (!searchPage && post.data.kind === 'signal')} />)}</ul>
+  <script type="application/json" id="archive-fallback" set:html={JSON.stringify(fallback).replaceAll('<', '\\u003c')} />
+</section>
+<script>
+  import { searchPosts, searchExcerpt, searchSegments, readFilters, filterUrl } from '@/lib/search.mjs'
+  const root = document.querySelector<HTMLElement>('.archive')!
+  const lang = root.dataset.lang!, zh = lang === 'zh'
+  const form = root.querySelector<HTMLFormElement>('form')!
+  const input = root.querySelector<HTMLInputElement>('#archive-search')!
+  const list = root.querySelector<HTMLUListElement>('#archive-list')!
+  const items = new Map([...list.querySelectorAll<HTMLLIElement>('li[data-url]')].map(item => [item.dataset.url!, item]))
+  let posts = JSON.parse(root.querySelector('#archive-fallback')!.textContent!)
+  let indexState: 'idle' | 'loading' | 'ready' | 'failed' = 'idle'
+  const defaultKind = root.dataset.searchPage === 'true' ? 'all' : 'articles'
+  let filters = readFilters(new URL(location.href), lang, defaultKind)
+  const defaults = () => ({ q:'',kind:defaultKind,topic:'',tag:'',year:'',lang })
+  const highlight = (element: HTMLElement, text: string) => {
+    element.replaceChildren(...searchSegments(text, filters.q).map(segment => {
+      if (!segment.match) return document.createTextNode(segment.text)
+      const mark = document.createElement('mark')
+      mark.textContent = segment.text
+      return mark
+    }))
+  }
+  const syncForm = () => {
+    input.value = filters.q
+    form.querySelectorAll<HTMLInputElement>('[name="kind"]').forEach(radio => radio.checked = radio.value === filters.kind)
+    for (const [key, name] of [['tag','tag'],['topic','topic'],['year','year'],['lang','language']]) {
+      const select = form.querySelector<HTMLSelectElement>(`[name="${name}"]`)
+      if (select) select.value = filters[key]
+    }
+    if (filters.tag || filters.year || filters.lang !== lang) root.querySelector<HTMLDetailsElement>('.more-filters')!.open = true
+  }
+  const render = () => {
+    const searching = Boolean(filters.q.trim())
+    if (searching && indexState === 'idle') loadIndex()
+    const pending = searching && indexState === 'loading'
+    const matches = searchPosts(posts, filters)
+    items.forEach(item => { item.hidden = true })
+    for (const post of matches) {
+      const item = items.get(post.url)
+      if (!item) continue
+      item.hidden = false
+      highlight(item.querySelector<HTMLElement>('h3 a')!, post.title)
+      highlight(item.querySelector<HTMLElement>('.description')!, post.description)
+      const excerpt = item.querySelector<HTMLElement>('.search-excerpt')!
+      highlight(excerpt, filters.q.trim() ? searchExcerpt(post.text, filters.q) : '')
+      excerpt.hidden = !excerpt.textContent
+      list.append(item)
+    }
+    root.querySelector('#archive-count')!.textContent = pending
+      ? (zh ? '正在搜索全文…' : 'Searching full text…')
+      : (zh ? `${matches.length} 条内容` : `${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'}`)
+    root.querySelector<HTMLElement>('#archive-empty')!.hidden = pending || matches.length > 0
+    root.querySelector<HTMLElement>('#search-notice')!.hidden = !searching || indexState !== 'failed'
+    const selected = Object.entries(filters).filter(([key,value]) => value && (key !== 'lang' || value !== lang) && (key !== 'kind' || value !== defaultKind))
+    const chips = root.querySelector('#active-filters')!
+    chips.replaceChildren()
+    const names = {q:zh?'关键词':'Query',kind:zh?'类型':'Type',topic:zh?'主题':'Topic',tag:zh?'标签':'Tag',year:zh?'年份':'Year',lang:zh?'语言':'Language'}
+    for (const [key,value] of selected) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      const select = form.querySelector<HTMLSelectElement>(`[name="${key === 'lang' ? 'language' : key}"]`)
+      const label = key === 'kind' ? (value === 'articles' ? (zh?'文章':'Articles') : value === 'signal' ? (zh?'随想':'Thoughts') : (zh?'全部':'All')) : select?.selectedOptions?.[0]?.textContent || value
+      button.textContent = `${names[key]}：${label} ×`
+      button.setAttribute('aria-label', `${zh ? '移除' : 'Remove'} ${names[key]}：${label}`)
+      button.addEventListener('click', () => { filters[key] = key === 'lang' ? lang : key === 'kind' ? defaultKind : ''; syncForm(); update(true) })
+      chips.append(button)
+    }
+    root.querySelector<HTMLButtonElement>('#clear-filters')!.hidden = selected.length === 0
+  }
+  const update = (push = false) => {
+    const url = filterUrl(location.href, filters, lang)
+    if (url !== location.href) history[push ? 'pushState' : 'replaceState']({}, '', url)
+    render()
+  }
+  form.addEventListener('submit', event => { event.preventDefault(); filters.q = input.value; update(true) })
+  input.addEventListener('input', () => { filters.q = input.value; update() })
+  form.addEventListener('change', event => {
+    const target = event.target as HTMLInputElement
+    if (target.name === 'q') return
+    filters[target.name === 'language' ? 'lang' : target.name] = target.value
+    update(true)
+  })
+  root.querySelectorAll('#clear-filters, [data-reset]').forEach(button => button.addEventListener('click', () => { filters = defaults(); syncForm(); update(true) }))
+  addEventListener('popstate', () => { filters = readFilters(new URL(location.href), lang, defaultKind); syncForm(); render() })
+  async function loadIndex() {
+    indexState = 'loading'
+    try {
+      const response = await fetch('/search.json')
+      if (!response.ok) throw new Error('index')
+      const index = await response.json()
+      // Keep local preview entries visible when using the public full-text index.
+      const indexed = new Set(index.map(post => post.url))
+      posts = [...index, ...posts.filter(post => !indexed.has(post.url))]
+      indexState = 'ready'
+    } catch {
+      indexState = 'failed'
+      root.querySelector('#search-notice')!.textContent = zh ? '全文索引暂时加载失败，目前可搜索标题、摘要和标签。刷新页面可重试。' : 'Full-text search is unavailable. Titles, summaries, and tags still work. Refresh to retry.'
+    }
+    render()
+  }
+  syncForm()
+  render()
+  if (root.dataset.searchPage === 'true') input.focus({ preventScroll:true })
+</script>
+<style>
+  .archive-link { margin-block: -12px 24px; font-family: var(--font-sans); font-size: 14px; }
+  .page-heading { margin-bottom:32px; }.eyebrow { font-family:var(--font-sans); font-size:12px; color:var(--accent); }.page-heading h1 { font-size:40px; margin:14px 0; }.page-heading>p:last-child { color:var(--muted-foreground); line-height:1.8; font-size:16px; }
+  .filters { display:flex; flex-wrap:wrap; align-items:center; gap:18px; font-family:var(--font-sans); font-size:13px; padding-bottom:24px; border-bottom:1px solid var(--border); }.search-label { width:100%; color:var(--muted-foreground); }.search-field { width:100%; display:flex; border:1px solid var(--border); background:var(--muted); margin-top:-8px; }.search-field input { min-width:0; flex:1; padding:14px 16px; font-size:16px; }.search-field button { padding:12px 18px; cursor:pointer; color:var(--accent); white-space:nowrap; }
+  .kind-options { display:flex; flex-wrap:wrap; gap:4px; }.kind-options label { position:relative; cursor:pointer; }.kind-options input { position:absolute; opacity:0; }.kind-options span { display:block; padding:8px 14px; border:1px solid transparent; border-radius:4px; color:var(--muted-foreground); }.kind-options input:checked+span { color:var(--foreground); background:var(--muted); border-color:var(--border); }.kind-options input:focus-visible+span { outline:2px solid var(--ring); }
+  .topic-options { display:flex; align-items:center; gap:8px; }.topic-options label { color:var(--muted-foreground); }select { padding:8px; background:var(--background); border:1px solid var(--border); max-width:100%; border-radius:3px; }.more-filters { width:100%; }.more-filters summary { cursor:pointer; color:var(--muted-foreground); width:fit-content; padding-block:6px; }.more-filters>div { display:flex; gap:20px; flex-wrap:wrap; padding-top:14px; }.more-filters label { display:flex; gap:10px; align-items:center; }
+  .results-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:28px; font-family:var(--font-sans); font-size:13px; color:var(--muted-foreground); }.results-heading button { color:var(--accent); cursor:pointer; padding:6px 0; }
+  #active-filters { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }#active-filters :global(button) { background:var(--muted); padding:6px 10px; border-radius:3px; font-family:var(--font-sans); font-size:12px; cursor:pointer; }
+  #archive-empty { padding:40px 0; }#archive-empty h2 { font-size:22px; }#archive-empty p { color:var(--muted-foreground); margin-top:12px; }#archive-empty button { margin-top:24px; color:var(--accent); cursor:pointer; font-size:14px; }.notice { font-size:13px; color:var(--muted-foreground); margin-block:16px; line-height:1.8; }.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  @media(max-width:600px) { .page-heading h1 { font-size:34px; }.topic-options { width:100%; }.search-field input { padding-inline:12px; }.search-field button { padding-inline:12px; } }
+</style>

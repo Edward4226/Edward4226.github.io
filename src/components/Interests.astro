@@ -1,0 +1,18 @@
+---
+import { type Lang, aboutHref } from '@/i18n'
+import { Content as InterestsZh } from '@/copy/interests.zh.md'
+import { Content as InterestsEn } from '@/copy/interests.en.md'
+type Props = {lang:Lang}
+const {lang}=Astro.props, zh=lang==='zh'
+const Content=zh?InterestsZh:InterestsEn
+---
+<article class="interests-page">
+  <a class="back" href={`${aboutHref(lang)}#interests`}>← {zh?'回到作者介绍':'Back to the author'}</a>
+  <header><p class="eyebrow">{zh?'问题、兴趣与一些偏好':'Questions, interests, and a few preferences'}</p><h1>{zh?'兴趣簿':'A notebook of interests'}</h1><p class="lead">{zh?'给好奇心留个地方。':'A place for curiosity.'}</p><p>{zh?'这里记一些让我反复追问的问题。有些从工作里生长出来，有些来自写作和游戏；以后有了新的体会，再回来补。':'A few questions I keep returning to. Some grow out of work, others from writing and games. I’ll return to these notes as I learn more.'}</p></header>
+  <div class="interest-copy"><Content /></div>
+  <footer><p>{zh?'如果你也对这些东西感兴趣，欢迎聊聊。':'If any of these interests are yours too, I’d enjoy a conversation.'}</p><a href={`${aboutHref(lang)}#elsewhere`}>{zh?'交流与联系':'Get in touch'} →</a></footer>
+</article>
+<style>
+  .interests-page {max-width:760px;}.back,.eyebrow,footer a {font-family:var(--font-sans);font-size:13px;}.eyebrow {color:var(--accent);}header {padding-block:34px 26px;}h1 {font-size:clamp(34px,5vw,48px);line-height:1.4;margin-block:18px;}p,.interest-copy :global(p) {font-size:16px;line-height:1.95;color:var(--muted-foreground);}.lead {font-size:24px;color:var(--foreground);margin-bottom:18px;}.interest-copy :global(h2) {font-size:26px;line-height:1.6;padding-top:30px;margin-top:30px;margin-bottom:16px;border-top:1px solid var(--border);scroll-margin-top:100px;}.interest-copy :global(span[id]) {display:block;scroll-margin-top:100px;}.interest-copy :global(p+p) {margin-top:16px;}.interest-copy :global(h2+p:has(>em)) {font-family:var(--font-sans);font-size:12px;color:var(--accent);}.interest-copy :global(em) {font-style:normal;}.interest-copy :global(a) {text-underline-offset:4px;}.interest-copy :global(p:last-child) {margin-bottom:28px;}footer {border-top:1px solid var(--border);margin-top:36px;padding-top:26px;}footer a {display:inline-block;margin-top:14px;}
+  @media(max-width:600px) {.interest-copy :global(h2) {font-size:23px;}.lead {font-size:21px;}}
+</style>

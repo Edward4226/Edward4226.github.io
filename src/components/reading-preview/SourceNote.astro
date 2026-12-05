@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content'
+type Props = {item:CollectionEntry<'readingPreview'>}
+const {item} = Astro.props
+---
+<details class="source-note"><summary>选稿来源与状态</summary><p>{item.data.sourceNote}</p><p>来源：《{item.data.sourceTitle}》 · {item.data.sourceFile}</p></details>
+<style>
+  .source-note {border-top:1px solid var(--border);padding-top:18px;margin-top:36px;font-family:var(--font-sans);font-size:12px;line-height:1.8;color:var(--muted-foreground);overflow-wrap:anywhere;}.source-note summary {cursor:pointer;width:fit-content;}.source-note p {margin-top:12px;}
+</style>

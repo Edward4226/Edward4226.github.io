@@ -1,4 +1,5 @@
 ---
+import ThoughtPage from "@/components/ThoughtPage.astro"
 import PostPage from "@/components/PostPage.astro"
 import { getPosts, postSlug } from "@/lib/content"
 
@@ -12,4 +13,4 @@ export async function getStaticPaths() {
 const { post, prev, next } = Astro.props
 ---
 
-<PostPage post={post} prev={prev} next={next} />
+{post.data.kind === 'signal' ? <ThoughtPage post={post} /> : <PostPage post={post} prev={prev} next={next} />}

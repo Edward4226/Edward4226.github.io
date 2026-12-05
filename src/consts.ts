@@ -3,8 +3,10 @@ import RSS from "@/assets/icons/rss.svg"
 
 export const SITE = {
   title: "The Seam",
+  authorId: "edward",
+  repository: "https://github.com/Edward4226/Edward4226.github.io",
   description:
-    "Data-driven, contrarian essays — finding where the data has already turned and consensus hasn't caught up.",
+    "Edward’s personal journal on AI, work, and how technological change shapes our choices.",
   locale: "en-US",
   dir: "ltr",
   defaultPageImage: "/static/opengraph-image.png",

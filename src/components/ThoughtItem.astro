@@ -1,0 +1,48 @@
+---
+import type { Lang } from '@/i18n'
+import { blogHref } from '@/i18n'
+import { formatDate } from '@/lib/utils'
+type Props = {lang:Lang; date?:Date; href?:string; hotTake?:boolean; tags?:string[]; sources?:{title:string;url:string}[]; updated?:Date; example?:boolean; exampleLabel?:string; compact?:boolean; draft?:boolean}
+const {lang,date,href,hotTake=false,tags=[],sources=[],updated,example=false,exampleLabel,compact=false,draft=false} = Astro.props
+const zh = lang === 'zh'
+---
+<article class:list={["thought-item",{compact}]}>
+  <div class="thought-meta">
+    {example ? <span>{exampleLabel ?? (zh?'版式示例':'Layout example')}</span> : date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+    {hotTake && <span class="tone">{zh?'暴论':'Hot take'}</span>}
+    {draft && <span>{zh?'草稿预览':'Draft preview'}</span>}
+  </div>
+  <div class="thought-body"><slot /></div>
+  {sources.length > 0 && <ul class="thought-sources" aria-label={zh?'相关链接':'Related links'}>{sources.map(source => <li><a href={source.url}>{source.title} ↗</a></li>)}</ul>}
+  <footer>
+    {tags.map(tag => <a href={`${blogHref(lang)}?kind=signal&tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}
+    {updated && <span>{zh?'更新于 ':'Updated '}{formatDate(updated)}</span>}
+    {href && <><a class="permalink" href={href}>{zh?'单条链接':'Permalink'} ↗</a><button type="button" data-thought-link={href} hidden>{zh?'复制链接':'Copy link'}</button></>}
+  </footer>
+  {href && <p class="thought-status" role="status" aria-live="polite"></p>}
+</article>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-thought-link]').forEach(button => {
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      const url = new URL(button.dataset.thoughtLink!, location.origin).href
+      const zh = document.documentElement.lang.startsWith('zh')
+      try {
+        await navigator.clipboard.writeText(url)
+        button.closest('.thought-item')!.querySelector('.thought-status')!.textContent = zh ? '链接已复制。' : 'Link copied.'
+      } catch { prompt(zh ? '复制以下链接' : 'Copy this link', url) }
+    })
+  })
+</script>
+<style>
+  .thought-item { padding-block:28px 30px; border-bottom:1px solid var(--border); }
+  .compact {padding-block:18px 20px;}.compact .thought-meta {margin-bottom:10px;}.compact footer {margin-top:12px;}
+  .thought-meta,footer,.thought-sources,.thought-status { font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); line-height:1.8; }
+  .thought-meta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:16px; }.tone { color:var(--accent); border-bottom:1px solid var(--accent); }
+  .thought-body { font-size:clamp(18px,2vw,21px); line-height:1.95; overflow-wrap:anywhere; }
+  .thought-body :global(p+p) { margin-top:14px; }.thought-body :global(img) { max-width:100%; height:auto; }.thought-body :global(pre) { overflow-x:auto; }
+  .thought-sources { display:grid; gap:6px; margin-top:18px; list-style:none; padding:0; }
+  footer { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:20px; }footer a,footer button { color:var(--muted-foreground); }footer button { cursor:pointer; }.permalink { margin-left:auto; }
+  .thought-status:not(:empty) { margin-top:12px; color:var(--accent); }
+  @media print { footer button,.thought-status {display:none;} }
+</style>

@@ -5,9 +5,9 @@ export const langs: Lang[] = ["en", "zh"]
 export const ui = {
   en: {
     siteName: "The Seam",
-    tagline: "Certain judgments in an uncertain world.",
+    tagline: "Writing on AI, work, and the people in between.",
     description:
-      "Data-driven, contrarian essays — finding the places where the data has already turned and consensus hasn't caught up.",
+      "Edward’s personal journal on AI, work, education, and how technological change shapes our choices.",
     locale: "en-US",
     ogLocale: "en_US",
     writing: "Writing",
@@ -34,8 +34,8 @@ export const ui = {
   },
   zh: {
     siteName: "枢机",
-    tagline: "在不确定的世界里,留下一些确定的判断。",
-    description: "数据驱动的个人博客。寻找那些数据已经转向、共识尚未跟上的边界。",
+    tagline: "写 AI、工作方式，以及变化中的人。",
+    description: "Edward 的个人刊物。关于 AI、工作、教育，以及技术变化怎样影响人的选择。",
     locale: "zh-CN",
     ogLocale: "zh_CN",
     writing: "文章",

@@ -1,82 +1,28 @@
 ---
-import MoonIcon from "@/assets/icons/moon.svg"
-import SunIcon from "@/assets/icons/sun.svg"
+import { getLang } from "@/i18n"
+const zh = getLang(Astro.url) === "zh"
 ---
-
-<button id="theme-toggle" aria-label="Toggle theme">
-  <light-icon><SunIcon /></light-icon>
-  <dark-icon><MoonIcon /></dark-icon>
-</button>
-
-<style is:global>
-  :root[data-theme="light"] {
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-  }
-
-  dark-icon {
-    display: none;
-  }
-
-  :root[data-theme="dark"] {
-    light-icon {
-      display: none;
-    }
-
-    dark-icon {
-      display: inline;
-    }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      light-icon {
-        display: none;
-      }
-
-      dark-icon {
-        display: inline;
-      }
-    }
-  }
-</style>
-
+<label class="appearance">
+  <span>{zh ? "外观" : "Theme"}</span>
+  <select id="reading-theme" aria-label={zh ? "阅读外观" : "Reading appearance"}>
+    <option value="dark" selected>{zh ? "深色" : "Dark"}</option>
+    <option value="paper">{zh ? "纸张" : "Paper"}</option>
+    <option value="light">{zh ? "浅色" : "Light"}</option>
+  </select>
+</label>
 <style>
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-
-    &:hover {
-      background-color: color-mix(in oklab, var(--muted-foreground) 12%, transparent);
-    }
-
-    svg {
-      width: 1rem;
-      height: 1rem;
-    }
-  }
+  .appearance { display:flex; align-items:center; gap:6px; font-family:var(--font-sans); font-size:13px; color:var(--muted-foreground); }
+  select { cursor:pointer; min-height:40px; padding:6px 4px; border-radius:4px; background:var(--background); }
 </style>
-
 <script>
-  const toggleTheme = () => {
-    const root = document.documentElement
-    const dark =
-      root.dataset.theme === "dark" ||
-      (!root.dataset.theme &&
-        matchMedia("(prefers-color-scheme: dark)").matches)
-    const theme = dark ? "light" : "dark"
-    root.dataset.theme = theme
-    localStorage.theme = theme
+  const select = document.querySelector<HTMLSelectElement>('#reading-theme')
+  if (select) {
+    select.value = document.documentElement.dataset.theme ?? 'dark'
+    select.addEventListener('change', () => {
+      const theme = select.value
+      document.documentElement.dataset.theme = theme
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--background').trim())
+      try { localStorage.setItem('theme', theme) } catch { /* The selection still works for this page when storage is unavailable. */ }
+    })
   }
-
-  const button = document.getElementById("theme-toggle")
-  if (button) button.onclick = toggleTheme
 </script>

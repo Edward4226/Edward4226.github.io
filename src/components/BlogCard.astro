@@ -1,147 +1,32 @@
 ---
+import { kindLabel } from "@/lib/content-kinds.mjs"
 import { formatDate } from "@/lib/utils"
-import { postSlug } from "@/lib/content"
-import { type Lang, postHref } from "@/i18n"
-import { Image } from "astro:assets"
-import { getEntries, type CollectionEntry } from "astro:content"
-
-type Props = { post: CollectionEntry<"blog">; lang: Lang }
-
-const { post, lang } = Astro.props
-const authors = await getEntries(post.data.authors)
-const href = postHref(lang, postSlug(post))
+import { postDescription, postSlug, readingMinutes } from "@/lib/content"
+import { dossierFor, dossierHref } from "@/lib/dossiers"
+import { type Lang, postHref, ui } from "@/i18n"
+import type { CollectionEntry } from "astro:content"
+type Props = { post: CollectionEntry<"blog">; lang: Lang; searchable?: boolean; hidden?: boolean }
+const { post, lang, searchable = false, hidden = false } = Astro.props
+const href = postHref(lang, postSlug(post)), topic = dossierFor(post.data.dossier)
 ---
-
-<li>
-  {post.data.image && (
-      <a href={href} tabindex="-1" aria-hidden="true">
-        <Image src={post.data.image} alt="" width={640} height={336} />
-      </a>
-    )}
-  <entry-info>
-    <a href={href}>{post.data.title}</a>
-    <entry-meta>
-      {authors.length > 0 && (
-          <entry-authors>
-            <author-avatars>
-              {authors.map((author) => (
-                <img
-                  src={author.data.avatar}
-                  alt={author.data.name}
-                  width="18"
-                  height="18"
-                />
-              ))}
-            </author-avatars>
-            <author-names>
-              {authors.map((author, i) => (
-                <>{i > 0 && ", "}{author.data.name}</>
-              ))}
-            </author-names>
-          </entry-authors>
-        )}
-      <time datetime={post.data.date.toISOString()}
-        >{formatDate(post.data.date)}</time
-      >
-      {post.data.tags && (
-          <entry-tags>
-            {post.data.tags.map((tag) => (
-              <span>#{tag}</span>
-            ))}
-          </entry-tags>
-        )}
-    </entry-meta>
-    <p>{post.data.description}</p>
-  </entry-info>
+<li class="article-entry" data-url={searchable ? href : undefined} hidden={hidden}>
+  <article>
+    <div class="entry-label">
+      <span>{kindLabel(post.data.kind, lang)}</span>
+      {post.data.tone === 'hot-take' && <span>{lang === 'zh' ? '暴论' : 'Hot take'}</span>}
+      {topic && <a href={dossierHref(lang, topic.slug)}>{topic[lang].title}</a>}
+      {post.data.draft && <span>{lang === 'zh' ? '编辑预览 · 草稿' : 'Draft preview'}</span>}
+    </div>
+    <h3><a href={href}>{post.data.title}</a></h3>
+    <p class="description">{postDescription(post)}</p>
+    <p class="entry-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{post.data.kind !== 'signal' && <span>{ui[lang].minRead(readingMinutes(post))}</span>}</p>
+    {searchable && <p class="search-excerpt" hidden></p>}
+  </article>
 </li>
-
 <style>
-  li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-s);
-
-    > a {
-      flex-shrink: 0;
-      inline-size: 14rem;
-
-      :global(img) {
-        inline-size: 100%;
-        block-size: auto;
-      }
-    }
-
-    entry-info {
-      display: flex;
-      flex-direction: column;
-
-      > a {
-        font-size: var(--step-1);
-        line-height: calc(var(--leading-offset) + 1em);
-        font-weight: var(--font-weight-medium);
-      }
-
-      entry-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-3xs);
-        margin-block-end: var(--space-3xs);
-        font-size: var(--step--1);
-        color: var(--muted-foreground);
-
-        entry-authors {
-          display: flex;
-          align-items: center;
-          gap: var(--space-3xs);
-
-          author-avatars {
-            display: flex;
-            margin-block-end: -0.1em;
-
-            img {
-              border-radius: var(--radius-full);
-              box-shadow: 0 0 0 1.5px var(--background);
-
-              &:not(:first-child) {
-                margin-inline-start: -0.375rem;
-              }
-            }
-          }
-        }
-
-        entry-authors ~ time::before {
-          content: "·";
-          margin-inline-end: var(--space-3xs);
-        }
-
-        entry-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: var(--space-3xs);
-
-          span {
-            color: var(--muted-foreground);
-          }
-        }
-
-        time ~ entry-tags::before {
-          content: "·";
-        }
-      }
-
-      p {
-        color: var(--muted-foreground);
-      }
-    }
-
-    @media (width < 40rem) {
-      flex-direction: column;
-
-      > a {
-        inline-size: 100%;
-        max-inline-size: 32rem;
-      }
-    }
-  }
+  li { list-style:none; padding-block:28px; border-bottom:1px solid var(--border); }
+  .entry-label,.entry-meta { display:flex; gap:14px; flex-wrap:wrap; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); }.entry-label a { color:var(--muted-foreground); }
+  h3 { font-size:clamp(21px,2.2vw,27px); line-height:1.5; margin:10px 0; }h3 a { color:var(--foreground); }
+  .description { color:var(--muted-foreground); line-height:1.85; font-size:16px; max-width:44em; }
+  .entry-meta { margin-top:16px; }.search-excerpt { margin-top:18px; border-left:2px solid var(--accent); padding-left:16px; font-size:14px; line-height:1.8; color:var(--muted-foreground); }
 </style>

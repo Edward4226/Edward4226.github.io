@@ -1,0 +1,45 @@
+---
+import AuthorNote from '@/components/AuthorNote.astro'
+import {getCollection,render} from 'astro:content'
+import Layout from '@/layouts/Layout.astro'
+import MetaPage from '@/components/MetaPage.astro'
+import WritingHeader from '@/components/WritingHeader.astro'
+import TableOfContents from '@/components/TableOfContents.astro'
+import SourceNote from '@/components/reading-preview/SourceNote.astro'
+import ShortEntry from '@/components/reading-preview/ShortEntry.astro'
+import NextReading from '@/components/reading-preview/NextReading.astro'
+import ReadingIndex from '@/components/reading-preview/Index.astro'
+export async function getStaticPaths() {
+  if (!process.env.BLOG_READING_PREVIEW_DIR) return []
+  const items=(await getCollection('readingPreview')).sort((a,b)=>a.data.order-b.data.order)
+  return [{params:{entry:undefined},props:{items,item:undefined}},...items.map(item=>({params:{entry:item.id},props:{items,item}}))]
+}
+const {items,item}=Astro.props
+const rendered=item?await render(item):undefined
+const Content=rendered?.Content
+const headings=rendered?.headings.filter(h=>h.depth===2||h.depth===3)??[]
+const isArticle=item&&(item.data.layout==='essay'||item.data.layout==='note')
+const hasToc=item?.data.layout==='essay'&&headings.length>1
+const sections=[{label:item?.data.title??'',headings}]
+---
+<Layout wide={!item}>
+  <MetaPage slot="head" title={item?`${item.data.title} · 本地预览`:'本地选稿与阅读排版'} description="本地稿件的阅读排版预览。" noindex />
+  {hasToc&&<TableOfContents slot="toc" title={item!.data.title} sections={sections} desktopOnly/>}
+  {item ? <>
+    <a class="back" href="/zh/preview/reading/">← 回到本地选稿</a>
+    <p class="preview-status">本地选稿 · 尚未正式发表</p>
+    {isArticle ? <article>
+      <WritingHeader kind={item.data.layout} label="文章" lang="zh" title={item.data.title}/>
+      {hasToc&&<TableOfContents title={item.data.title} sections={sections} mobileOnly/>}
+      <prose-content>{Content&&<Content/>}</prose-content>
+    </article>:<><h1 class="sr-only">{item.data.title}</h1><ShortEntry item={item}/></>}
+    <NextReading items={items} currentId={item.id}/>
+    <AuthorNote lang="zh"/>
+    <SourceNote item={item}/>
+    <a class="back bottom" href="/zh/preview/reading/">返回文章与随想 →</a>
+  </>:<ReadingIndex items={items}/>}
+</Layout>
+<style>
+  .preview-status {font-family:var(--font-sans);font-size:12px;color:var(--muted-foreground);margin-block:22px;}
+  .back {font-family:var(--font-sans);font-size:13px;line-height:1.8;}.bottom {display:inline-block;margin-top:40px;}prose-content {overflow-wrap:anywhere;}prose-content :global(wide-block) {display:block;max-width:100%;overflow-x:auto;}
+</style>

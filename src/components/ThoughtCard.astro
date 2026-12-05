@@ -1,0 +1,10 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import ThoughtItem from './ThoughtItem.astro'
+import { postSlug } from '@/lib/content'
+import { postHref } from '@/i18n'
+type Props = { post:CollectionEntry<'blog'> }
+const {post} = Astro.props
+const {Content} = await render(post)
+---
+<ThoughtItem lang={post.data.lang} date={post.data.date} href={postHref(post.data.lang,postSlug(post))} hotTake={post.data.tone === 'hot-take'} tags={post.data.tags} sources={post.data.sources} updated={post.data.updated} draft={post.data.draft}><Content /></ThoughtItem>

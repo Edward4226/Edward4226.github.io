@@ -1,4 +1,24 @@
 prose-content {
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    margin-block: 1em;
+    overscroll-behavior-x: contain;
+  }
+
+  .table-scroll table {
+    display: table;
+    max-inline-size: none;
+    margin-block: 0;
+  }
+
+  .table-hint {
+    color: var(--muted-foreground);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    margin-block-end: 8px;
+  }
+
   table {
     --table-border: color-mix(
       in oklab,

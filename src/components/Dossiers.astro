@@ -1,0 +1,15 @@
+---
+import { type Lang } from '@/i18n'
+import { getDossiers, dossierHref } from '@/lib/dossiers'
+type Props = { lang: Lang }
+const { lang } = Astro.props, zh = lang === 'zh'
+const topics = await getDossiers(lang)
+---
+<section>
+  <header><p class="eyebrow">{zh ? '阅读导引' : 'Reading guides'}</p><h1>{zh ? '专题' : 'Topics'}</h1><p>{zh ? '有些问题，一篇文章说不完。从这里选一个方向，慢慢读下去。' : 'Some questions take more than one essay. Pick a direction and follow it through.'}</p></header>
+  {topics.map((topic,i) => <article><div class="number">{String(i+1).padStart(2,'0')}</div><div><h2><a href={dossierHref(lang, topic.slug)}>{topic.title} ↗</a></h2><p>{topic.description}</p><small>{zh ? `${topic.posts.length} 篇文章${topic.thoughts.length ? ` · ${topic.thoughts.length} 条随想` : ''}` : `${topic.posts.length} ${topic.posts.length===1?'piece':'pieces'}`}</small><a class="start" href={dossierHref(lang, topic.slug)}>{zh ? '查看导读与文章 →' : 'Explore the guide →'}</a></div></article>)}
+  {topics.length === 0 && <p>{zh ? '有了相互关联的文章，这里就会整理成专题。' : 'Connected pieces will be collected here as topics.'}</p>}
+</section>
+<style>
+  header { margin-bottom:40px; }.eyebrow { font-family:var(--font-sans); font-size:12px; color:var(--accent); }h1 { font-size:40px; margin:14px 0; }header>p:last-child { color:var(--muted-foreground); line-height:1.85; }article { display:grid; grid-template-columns:32px 1fr; gap:24px; border-top:1px solid var(--border); padding:32px 0; }.number { font-family:var(--font-mono); font-size:12px; color:var(--muted-foreground); padding-top:8px; }h2 { font-size:27px; margin-bottom:16px; }h2 a { color:var(--foreground); }article p { color:var(--muted-foreground); line-height:1.8; }small { display:block; margin-top:20px; font-size:12px; color:var(--muted-foreground); font-family:var(--font-sans); }.start { display:inline-block; font-size:14px; margin-top:20px; }
+</style>

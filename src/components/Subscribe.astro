@@ -1,0 +1,43 @@
+---
+import { type Lang, blogHref } from '@/i18n'
+type Props = { lang: Lang }
+const { lang } = Astro.props, zh = lang === 'zh'
+const prefix = zh ? '/zh' : ''
+const ordered = [
+  {id:'articles',label:zh?'只读文章':'Articles',description:zh?'独立成篇的作品，长短都有。':'Complete, titled pieces, both long and short.',path:`${prefix}/rss/articles.xml`},
+  {id:'thoughts',label:zh?'只看随想':'Thoughts',description:zh?'几句话的观察、短评与暴论，全文收进阅读器。':'Observations, short comments, and hot takes, delivered in full.',path:`${prefix}/rss/thoughts.xml`},
+  {id:'all',label:zh?'全部更新':'Everything',description:zh?'文章与随想都接收。原有订阅地址继续有效。':'All articles and thoughts. The original feed address still works.',path:`${prefix}/rss.xml`},
+]
+
+---
+<section class="subscribe-page">
+  <p class="eyebrow">{zh ? '保持联系' : 'Stay in touch'}</p>
+  <h1>{zh ? '选择你想读的更新。' : 'Choose what you want to read.'}</h1>
+  <p class="intro">{zh ? '通过 RSS，把这里的新内容收进你常用的阅读器。按自己的节奏阅读，不必反复回来查看。' : 'Receive new writing in your RSS reader and read at your own pace, without checking back for updates.'}</p>
+  <ol class="steps"><li>{zh ? '选择内容类型，复制下面的中文订阅地址。' : 'Choose a content type and copy its English feed address below.'}</li><li>{zh ? '在你的 RSS 阅读器里选择“添加订阅”，粘贴地址。' : 'Choose “Add subscription” in your RSS reader and paste the address.'}</li><li>{zh ? '以后有新文章，阅读器会在刷新时收取。' : 'Your reader will fetch new pieces when it refreshes.'}</li></ol>
+  <div class="feeds">{ordered.map(feed => <section class="feed"><h2>{feed.label}</h2><p>{feed.description}</p><label for={`feed-${feed.id}`}>{zh ? '中文订阅地址' : 'English feed address'}</label><input id={`feed-${feed.id}`} readonly value={new URL(feed.path, Astro.site).href} /><div class="actions"><button type="button" data-copy-feed={`feed-${feed.id}`} hidden>{zh ? '复制订阅地址' : 'Copy feed address'}</button><a href={feed.path}>{zh ? '打开 RSS 文件' : 'Open RSS feed'} ↗</a></div></section>)}</div>
+  <p class="subscribe-status" role="status" aria-live="polite"></p>
+  <p class="note">{zh ? '目前通过 RSS 发布更新，无需在本站注册账号或留下邮箱。三种订阅都提供全文；选择一种即可，避免重复接收。' : 'Updates are currently available through RSS, with no account or email required on this site. Each feed includes full text. Choose one to avoid duplicate entries.'}</p>
+  <p class="other-language"><a href={zh?'/subscribe':'/zh/subscribe'} lang={zh?'en':'zh'}>{zh?'Looking for English feeds?':'订阅中文内容'} →</a></p>
+  <a class="back" href={blogHref(lang)}>{zh ? '先浏览文章' : 'Browse the writing'} →</a>
+</section>
+<script>
+  const zh = document.documentElement.lang.startsWith('zh')
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-feed]').forEach(button => {
+    button.hidden = false
+    button.addEventListener('click', async () => {
+      const input = document.getElementById(button.dataset.copyFeed!) as HTMLInputElement
+      const status = document.querySelector('.subscribe-status')!
+      try {
+        await navigator.clipboard.writeText(input.value)
+        status.textContent = zh ? '订阅地址已复制，可以粘贴到阅读器。' : 'Feed address copied. Paste it into your reader.'
+      } catch {
+        input.focus(); input.select()
+        status.textContent = zh ? '请复制已选中的订阅地址。' : 'Please copy the selected feed address.'
+      }
+    })
+  })
+</script>
+<style>
+  .eyebrow { font-family:var(--font-sans); font-size:12px; color:var(--accent); }h1 { font-size:clamp(28px,4vw,40px); line-height:1.4; margin-block:18px 24px; }.intro,.note { font-size:16px; line-height:1.9; color:var(--muted-foreground); }.steps { padding-left:24px; margin-block:28px 36px; display:grid; gap:12px; font-size:15px; line-height:1.8; list-style:decimal; }.feeds { display:grid; gap:20px; }.feed { border:1px solid var(--border); padding:24px; }.feed h2 { font-size:23px; }.feed p { color:var(--muted-foreground); font-size:14px; line-height:1.8; margin-block:12px 20px; }.feed label { display:block; font-size:12px; font-family:var(--font-sans); color:var(--muted-foreground); margin-bottom:8px; }.feed input { width:100%; min-width:0; font-size:14px; font-family:var(--font-mono); padding:12px; background:var(--muted); border:1px solid var(--border); }.actions { display:flex; flex-wrap:wrap; gap:16px 24px; margin-top:18px; font-family:var(--font-sans); font-size:13px; }.actions button { color:var(--accent); cursor:pointer; }.subscribe-status { margin-block:20px; font-size:14px; line-height:1.8; color:var(--accent); }.note { font-size:14px; }.other-language {margin-top:24px;font-size:14px;}.back { display:inline-block; margin-top:24px; font-size:14px; }@media(max-width:600px) { .feed {padding:20px;} }
+</style>

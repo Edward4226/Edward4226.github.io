@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content'
+type Props = {items:CollectionEntry<'readingPreview'>[];currentId:string}
+const {items,currentId}=Astro.props
+const articles=items.filter(item=>item.data.layout!=='thought')
+const position=articles.findIndex(item=>item.id===currentId)
+const previous=position>0?articles[position-1]:undefined
+const next=position>=0?articles[position+1]:undefined
+---
+{position>=0&&articles.length>1&&<nav class="continue-reading" aria-label="继续阅读">
+  <p class="eyebrow">{next?'接着读下一篇':'回看前面的文章'}</p>
+  {next&&<h2><a href={`/zh/preview/reading/${next.id}/`}>{next.data.title} →</a></h2>}
+  <div class="return-links">{previous&&<a href={`/zh/preview/reading/${previous.id}/`}>← 上一篇：{previous.data.title}</a>}<a href="/zh/preview/reading/">返回本地选稿首页 ↑</a></div>
+</nav>}
+<style>
+  .continue-reading {margin-top:48px;padding-block:28px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .eyebrow,.return-links {font-family:var(--font-sans);font-size:13px;color:var(--muted-foreground);}
+  h2 {font-size:25px;line-height:1.6;margin-block:14px;}h2 a {color:var(--foreground);}
+  .return-links {display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:24px;}
+  @media print {.continue-reading {display:none;}}
+</style>

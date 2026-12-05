@@ -48,7 +48,7 @@ const absoluteHref = (path:string) => new URL(`${path.replace(/\/+$/,'')}/`, Ast
         } else if (['dark', 'gray', 'paper'].includes(saved)) theme = saved
       } catch {}
       document.documentElement.dataset.theme = theme
-      document.querySelector('meta[name="theme-color"]').content = {dark:'#000000',gray:'#11110f',paper:'#edece6'}[theme]
+      document.querySelector('meta[name="theme-color"]').content = {dark:'#000000',gray:'#11110f',paper:'#cecac2'}[theme]
     })()
   </script>
 

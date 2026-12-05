@@ -4,6 +4,8 @@ Edward 的个人刊物：写 AI、工作方式，以及变化中的人。
 
 以文章推荐为主的中英双语个人网站，包含长短文章、独立随想、全文搜索与专题导读。
 
+站标取自电影《降临》的七肢桶文字 **Question（提问）**。字形由 Martine Bertrand 与电影美术团队创作，本站的矢量图依照词表照片第一行第四格提取。[图册书目](https://titanbooks.com/70754-the-art-and-science-of-arrival/) · [词表照片](https://i.sstatic.net/6Ryps.png)。仓库的软件许可证不包含该第三方字形。
+
 - 线上地址:https://edward4226.github.io
 - 技术栈:[Astro](https://astro.build) 静态站,基于 [astro-erudite](https://github.com/jktrn/astro-erudite)(MIT)二次开发
 - 设计:衬线正文与清晰的信息层级；纯黑、灰色、纸张三种阅读外观，首次访问默认纯黑，浏览器保存读者的选择

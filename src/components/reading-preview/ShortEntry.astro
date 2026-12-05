@@ -1,0 +1,8 @@
+---
+import {render,type CollectionEntry} from 'astro:content'
+import ThoughtItem from '@/components/ThoughtItem.astro'
+type Props = {item:CollectionEntry<'readingPreview'>}
+const {item}=Astro.props
+const {Content}=await render(item)
+---
+<ThoughtItem lang="zh" href={`/zh/preview/reading/${item.id}/`}><Content /></ThoughtItem>

@@ -1,0 +1,50 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import MetaPage from '@/components/MetaPage.astro'
+import { type Lang, blogHref, postHref } from '@/i18n'
+import { getPosts, postSlug } from '@/lib/content'
+import { kindLabel } from '@/lib/content-kinds.mjs'
+import { formatDate } from '@/lib/utils'
+
+type Props = { lang: Lang }
+const { lang } = Astro.props
+const zh = lang === 'zh'
+const title = zh ? '按年份归档' : 'Archive by year'
+const posts = (await getPosts(lang)).filter(post => !post.data.draft)
+const years = new Map<number, typeof posts>()
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear()
+  if (!years.has(year)) years.set(year, [])
+  years.get(year)!.push(post)
+}
+---
+
+<Layout>
+  <MetaPage slot="head" title={title} description={zh ? '按发表年份浏览文章和随想。' : 'Browse articles and thoughts by year of publication.'} />
+  <a href={blogHref(lang)}>{zh ? '← 返回文章库' : '← Back to writing'}</a>
+  <h1>{title}</h1>
+  {years.size > 1 && <nav aria-label={zh ? '跳至年份' : 'Jump to year'}>
+    {[...years.keys()].map(year => <a href={'#year-' + year}>{year}</a>)}
+  </nav>}
+  {posts.length === 0 && <p>{zh ? '这一语言暂时没有公开条目。' : 'There are no published entries in this language yet.'}</p>}
+  {[...years].map(([year, entries]) => <section aria-labelledby={'year-' + year}>
+    <h2 id={'year-' + year}>{year}</h2>
+    <ul>
+      {entries.map(post => <li data-archive-row>
+        <time datetime={formatDate(post.data.date)}>{formatDate(post.data.date).slice(5)}</time>
+        <a href={postHref(lang, postSlug(post))}>{post.data.title}</a>
+        <small>{kindLabel(post.data.kind, lang)}</small>
+      </li>)}
+    </ul>
+  </section>)}
+</Layout>
+
+<style>
+  h1 { font-size: clamp(30px, 5vw, 42px); margin-block: 20px; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  h2 { font-size: 24px; margin-block: 32px 12px; scroll-margin-top: 16px; }
+  li { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 12px; align-items: baseline; border-top: 1px solid var(--border); padding-block: 14px; }
+  li a { overflow-wrap: anywhere; line-height: 1.6; }
+  time, small { font-family: var(--font-sans); font-size: 13px; color: var(--muted-foreground); }
+  time { font-variant-numeric: tabular-nums; }
+</style>

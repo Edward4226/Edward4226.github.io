@@ -1,16 +1,19 @@
 ---
 import MetaPage from "@/components/MetaPage.astro"
 import Layout from "@/layouts/Layout.astro"
-import { getLang, ui, homeHref } from "@/i18n"
-const lang = getLang(Astro.url)
-const tr = ui[lang]
 ---
 
 <Layout>
   <MetaPage slot="head" title="404" noindex />
-  <prose-content>
-    <h1>404</h1>
-    <p>{tr.notFound}</p>
-    <p><a href={homeHref(lang)}>{tr.backHome}</a></p>
-  </prose-content>
+  <section class="not-found">
+    <p class="eyebrow">404</p>
+    <h1><span lang="zh-CN">这个页面没有找到。</span><small lang="en">Page not found.</small></h1>
+    <p lang="zh-CN">链接可能已变更，或地址输入有误。你可以搜索文章，或回到首页继续阅读。</p>
+    <nav lang="zh-CN" aria-label="中文阅读入口"><a href="/zh/search">搜索文章 →</a><a href="/zh/blog">浏览全部文章</a><a href="/zh/">回到首页</a></nav>
+    <p lang="en">The link may have changed, or the address may contain a typo.</p>
+    <nav lang="en" aria-label="English reading links"><a href="/search">Search →</a><a href="/blog">All writing</a><a href="/">Home</a></nav>
+  </section>
 </Layout>
+<style>
+  .not-found { padding-block:32px 64px; }.eyebrow { color:var(--accent); font-family:var(--font-mono); }h1 { font-size:clamp(28px,4vw,40px); line-height:1.5; margin-block:18px 28px; }h1 small { display:block; font-size:20px; color:var(--muted-foreground); margin-top:12px; }p { line-height:1.8; color:var(--muted-foreground); }nav { display:flex; flex-wrap:wrap; gap:16px 28px; margin-block:20px 40px; font-size:14px; }
+</style>

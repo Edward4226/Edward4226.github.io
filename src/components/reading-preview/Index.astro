@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import ShortEntry from './ShortEntry.astro'
+type Props = {items:CollectionEntry<'readingPreview'>[]}
+const {items}=Astro.props
+const articles=items.filter(item=>item.data.layout!=='thought')
+const thoughts=items.filter(item=>item.data.layout==='thought')
+const introductions:Record<string,string>={
+  'reward-hacking':'规则允许的胜利应当被承认；当所有人都学会攻略，规则的维护者又该对什么负责？',
+  'buyers-before-production':'如果先确认需求，再组织生产，消费者、品牌与工厂之间的选择、信任和风险会怎样变化？',
+  'ai-value-and-time':'当 AI 减少了操作时间，我们该怎样衡量工具交付的价值，以及完成工作所需的全部成本？',
+  'maps-producing-territory':'地图、语言和分类怎样压缩现实，又怎样反过来影响我们理解与组织世界的方式？',
+}
+---
+<header class="selection-header"><p class="eyebrow">Edward 的个人刊物 · 本地选稿</p><h1>文章与随想</h1><p>有些问题需要慢慢展开，有些判断几句话就能说清。</p><p class="preview-note">以下为本地候选稿，尚未正式发表。</p><nav aria-label="选稿分区"><a href="#articles">文章 · {articles.length}</a>{thoughts.length>0&&<a href="#thoughts">随想 · {thoughts.length}</a>}<a href="/zh/about">关于 Edward →</a></nav></header>
+<section class="articles" id="articles" aria-labelledby="articles-title"><h2 id="articles-title">文章</h2><p class="section-intro">长短都有，每一篇都可以独立阅读。</p><ul>{articles.map((item,index)=><li class:list={[{featured:index===0}]}><p class="entry-meta">{index===0?'推荐阅读':'文章'}<span>约 {Math.max(1,Math.ceil(item.data.characters/400))} 分钟</span></p><h3><a href={`/zh/preview/reading/${item.id}/`}>{item.data.title}</a></h3><p>{introductions[item.id]}</p><a class="read-link" href={`/zh/preview/reading/${item.id}/`}>阅读全文 →</a></li>)}</ul></section>
+{thoughts.length>0&&<section class="thoughts" id="thoughts" aria-labelledby="thoughts-title"><h2 id="thoughts-title">随想</h2><p class="section-intro">观察、短评和判断，直接读完。</p><div class="stream">{thoughts.map(item=><ShortEntry item={item}/>)}</div></section>}
+<style>
+  .eyebrow,.entry-meta,.read-link,nav,.preview-note {font-family:var(--font-sans);font-size:12px;color:var(--muted-foreground);}.eyebrow {color:var(--accent);}h1 {font-size:clamp(32px,4vw,46px);line-height:1.4;margin-block:18px 22px;}.selection-header>p:not(.eyebrow):not(.preview-note),.section-intro {font-size:16px;color:var(--muted-foreground);line-height:1.9;max-width:48em;}.preview-note {margin-top:14px;}nav {display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:24px;}.selection-header {padding-bottom:32px;border-bottom:1px solid var(--border);}
+  .articles,.thoughts {padding-block:36px;border-bottom:1px solid var(--border);}h2 {font-size:28px;margin-bottom:12px;}ul {list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;}li {padding-block:28px;border-bottom:1px solid var(--border);}.featured {grid-column:1/-1;}.entry-meta {display:flex;flex-wrap:wrap;gap:16px;}h3 {font-size:25px;line-height:1.55;margin-block:14px;}h3 a {color:var(--foreground);}.featured h3 {font-size:clamp(28px,3.2vw,38px);}li>p:not(.entry-meta) {font-size:16px;line-height:1.9;color:var(--muted-foreground);max-width:48em;}.read-link {display:inline-block;margin-top:20px;color:var(--accent);}.stream {max-width:690px;margin-top:20px;}
+  @media(max-width:760px) {ul {grid-template-columns:1fr;}.articles,.thoughts {padding-block:28px;}}
+</style>

@@ -1,0 +1,9 @@
+---
+import Interests from '@/components/Interests.astro'
+import MetaPage from '@/components/MetaPage.astro'
+import Layout from '@/layouts/Layout.astro'
+---
+<Layout>
+  <MetaPage slot="head" title="A notebook of interests" description="Questions Edward keeps exploring: language and expression, knowing and doing, games and rules, and preferences in writing and design." />
+  <Interests lang="en" />
+</Layout>

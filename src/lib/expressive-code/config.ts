@@ -7,9 +7,9 @@ import {
 
 export const ecOptions: SatteriExpressiveCodeOptions = {
   themes: ["github-light", "github-dark"],
-  useDarkModeMediaQuery: true,
+  useDarkModeMediaQuery: false,
   themeCssSelector: (theme) =>
-    `[data-theme="${theme.name === "github-dark" ? "dark" : "light"}"]`,
+    theme.name === "github-dark" ? `[data-theme="dark"]` : `:is([data-theme="light"], [data-theme="paper"])`,
   plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
   defaultProps: {
     wrap: true,

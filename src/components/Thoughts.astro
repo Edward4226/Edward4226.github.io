@@ -1,0 +1,18 @@
+---
+import ThoughtCard from './ThoughtCard.astro'
+import type { Lang } from '@/i18n'
+import { blogHref } from '@/i18n'
+import type { CollectionEntry } from 'astro:content'
+type Props = {lang:Lang; posts:CollectionEntry<'blog'>[]; page:number; pages:number}
+const {lang,posts,page,pages} = Astro.props, zh = lang === 'zh', prefix = zh?'/zh':''
+const pageHref = (n:number) => `${prefix}/thoughts${n === 1 ? '' : `/${n}`}`
+---
+<section>
+  <header><p class="eyebrow">{zh?'观察与短评':'Observations & comments'}</p><h1>{zh?'随想':'Thoughts'}</h1><p class="intro">{zh?'一些观察、短评和判断，在这里直接读完。':'Observations, short comments, and judgments, each read in full here.'}</p><a class="subscribe" href={`${prefix}/subscribe`}>{zh?'单独订阅随想':'Subscribe to thoughts'} ↗</a></header>
+  {posts.length ? <div class="thought-stream">{posts.map(post => <ThoughtCard post={post} />)}</div> : <div class="empty"><h2>{zh?'第一条随想，还在酝酿。':'The first thought is still taking shape.'}</h2><p>{zh?'这里留给几句话就能说完的观察和判断。更新之后，可以直接在这一页读完。':'A place for observations and judgments that fit in a few sentences. Read each one in full on this page.'}</p><a href={blogHref(lang)}>{zh?'先读一篇文章':'Read an essay in the meantime'} →</a></div>}
+  {pages > 1 && <nav class="pagination" aria-label={zh?'随想翻页':'Thought pages'}>{page > 1 && <a href={pageHref(page-1)}>← {zh?'较新的随想':'Newer thoughts'}</a>}<span>{page} / {pages}</span>{page < pages && <a href={pageHref(page+1)}>{zh?'更早的随想':'Older thoughts'} →</a>}</nav>}
+</section>
+<style>
+  header {padding-bottom:30px;border-bottom:1px solid var(--border);}.eyebrow,.subscribe {font-family:var(--font-sans);font-size:12px;color:var(--accent);}h1 {font-size:clamp(32px,4vw,44px);margin-block:16px 20px;}.intro {font-size:17px;line-height:1.9;color:var(--muted-foreground);}.subscribe {display:inline-block;margin-top:18px;}
+  .empty {padding-block:36px;}.empty h2 {font-size:22px;line-height:1.6;}.empty p {margin-block:18px;line-height:1.9;font-size:16px;color:var(--muted-foreground);}.empty a {font-size:14px;}.pagination {display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;margin-top:30px;font-size:13px;font-family:var(--font-sans);}.pagination span {color:var(--muted-foreground);}
+</style>

@@ -1,0 +1,12 @@
+---
+import {getEntry} from 'astro:content'
+import {SITE} from '@/consts'
+import {type Lang,aboutHref} from '@/i18n'
+type Props={lang:Lang}
+const {lang}=Astro.props, zh=lang==='zh'
+const author=(await getEntry('authors',SITE.authorId))!
+---
+<aside class="author-note" aria-label={zh?'关于作者':'About the author'}><p>{zh?'关于作者':'About the author'}</p><h2>{author.data.name}</h2><p>{zh?author.data.bio:author.data.bioEn}</p><a href={aboutHref(lang)}>{zh?'了解我的关注、作品与近况':'My interests, work, and current projects'} →</a></aside>
+<style>
+  .author-note {border-top:1px solid var(--border);padding-top:26px;margin-top:38px;font-family:var(--font-sans);}.author-note p {font-size:13px;line-height:1.9;color:var(--muted-foreground);}.author-note h2 {font-family:var(--font-serif);font-size:22px;margin-block:10px;}.author-note a {display:inline-block;font-size:13px;margin-top:14px;}
+</style>

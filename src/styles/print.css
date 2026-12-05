@@ -1,8 +1,31 @@
 @media print {
+  :root {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #000;
+    --muted-foreground: #000;
+    --accent: #000;
+    --muted: #fff;
+    --border: #000;
+  }
+
+  prose-content img {
+    filter: none !important;
+  }
+
   scroll-progress,
   .site-header,
   .skip,
   .article-actions,
+  .reading-toc,
+  .article-tools,
+  .continue-reading,
+  .table-hint,
+  .breadcrumb,
+  .section-link,
+  [data-scroll-top],
+  subscribe-cta,
+  page-footer,
   page-nav,
   page-toc,
   .cite-btn {
@@ -49,5 +72,15 @@
 
   prose-content :is(pre, blockquote, table, figure) {
     break-inside: avoid;
+  }
+
+  prose-content .table-scroll {
+    overflow: visible;
+  }
+
+  prose-content .table-scroll :is(th, td) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

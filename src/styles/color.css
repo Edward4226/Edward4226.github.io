@@ -14,7 +14,7 @@
   --color-neutral-900: oklch(20.5% 0 0);
   --color-neutral-950: oklch(14.5% 0 0);
 
-  /* light mode paper palettes — default B (年鉴旧纸), switch via data-paper */
+  /* Original 年鉴旧纸 palette; retained for the paper reading appearance. */
   --paper-bg:       oklch(95.5% 0.025 95);
   --paper-ink:      oklch(27% 0.018 70);
   --paper-strong:   oklch(23% 0.018 70);
@@ -38,6 +38,28 @@
   color-scheme: dark;
 }
 
+
+/* Restore the original light accent (9412b75), with the existing neutral
+   tokens for plain light mode. No new palette is introduced. */
+:root[data-theme="light"],
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --background: var(--color-neutral-50);
+  --foreground: var(--paper-ink);
+  --primary: var(--paper-strong);
+  --primary-foreground: var(--color-neutral-50);
+  --muted: var(--color-neutral-100);
+  --border: var(--color-neutral-200);
+  --accent: oklch(44% 0.12 48);
+}
+
+:root[data-theme="paper"] {
+  --background: var(--paper-bg);
+  --primary-foreground: var(--paper-bg);
+  --muted: var(--paper-surface);
+  --border: var(--paper-border);
+}
+
 *,
 ::before,
 ::after,
@@ -56,3 +78,5 @@ body {
   background-color: var(--background);
   color: var(--foreground);
 }
+
+::selection { background: var(--accent); color: var(--background); }

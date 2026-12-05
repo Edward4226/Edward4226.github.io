@@ -1,0 +1,18 @@
+---
+import { kindLabel } from '@/lib/content-kinds.mjs'
+import type { Lang } from '@/i18n'
+type Props = { kind: string; lang: Lang; title: string; description?: string; heading?: 'h1' | 'h2'; label?: string }
+const {kind,lang,title,description,heading:Heading = 'h1',label} = Astro.props
+---
+<header class:list={['writing-header',{'short-essay':kind === 'note'}]}>
+  <p class="eyebrow">{label ?? kindLabel(kind,lang)}</p>
+  <Heading>{title}</Heading>
+  {description && <p class="lead">{description}</p>}
+  <slot />
+</header>
+<style>
+  .writing-header { margin-bottom:38px; }.eyebrow { font-family:var(--font-sans); font-size:12px; color:var(--accent); }
+  h1,h2 { font-size:clamp(30px,3.3vw,44px); line-height:1.45; margin:18px 0; }.lead { font-size:clamp(17px,1.6vw,20px); line-height:1.85; color:var(--muted-foreground); }
+  .short-essay { margin-bottom:30px; }.short-essay h1,.short-essay h2 { font-size:clamp(27px,3vw,35px); margin-block:14px; }.short-essay .lead { font-size:16px; }
+  @media(max-width:600px) { .writing-header {margin-bottom:28px;} }
+</style>

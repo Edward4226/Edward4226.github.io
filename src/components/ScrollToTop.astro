@@ -1,5 +1,6 @@
 ---
 import ArrowUp from "@/assets/icons/arrow-up.svg"
+import { getLang } from "@/i18n"
 
 type Props = { floating?: boolean }
 
@@ -9,7 +10,7 @@ const { floating } = Astro.props
 <button
   data-scroll-top
   data-floating={floating || undefined}
-  aria-label="Scroll to top"
+  aria-label={getLang(Astro.url) === "zh" ? "回到顶部" : "Scroll to top"}
 >
   <ArrowUp />
 </button>
@@ -64,6 +65,13 @@ const { floating } = Astro.props
 </style>
 
 <script>
+  const heading = document.querySelector('main article > header h1')
+  if (heading) {
+    new IntersectionObserver(([entry]) => {
+      document.body.toggleAttribute('data-past-title', !entry.isIntersecting && entry.boundingClientRect.top < 0)
+    }).observe(heading)
+  }
+
   document.addEventListener("click", (event) => {
     if ((event.target as Element).closest("[data-scroll-top]"))
       window.scrollTo({ top: 0 })

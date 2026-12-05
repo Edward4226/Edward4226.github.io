@@ -1,39 +1,22 @@
 ---
-import SocialIcons from "@/components/SocialIcons.astro"
-import { SOCIALS } from "@/consts"
-import { getLang, ui } from "@/i18n"
-
-const lang = getLang(Astro.url)
-const tr = ui[lang]
-const socials = SOCIALS.map((link) => ({
-  ...link,
-  href: link.href === "/rss.xml" && lang === "zh" ? "/zh/rss.xml" : link.href,
-}))
+import { getEntry } from "astro:content"
+import { SITE } from "@/consts"
+const author = (await getEntry("authors", SITE.authorId))!
+import { getLang, ui, aboutHref } from '@/i18n'
+const lang = getLang(Astro.url), zh = lang === 'zh'
+type Props = {language:{otherLang:'en'|'zh';href:string;translated:boolean}}
+const {language}=Astro.props
 ---
-
 <footer>
-  <p>
-    &copy; {new Date().getFullYear()}
-    {tr.siteName}
-  </p>
-  <SocialIcons links={socials} />
+  <p>© {new Date().getFullYear()} {author.data.name} <span>· {ui[lang].siteName}</span></p>
+  <nav aria-label={zh ? '页脚导航' : 'Footer navigation'}>
+    <a href={aboutHref(lang)}>{zh ? '关于' : 'About'}</a>
+    <a href={zh?'/zh/ideas':'/ideas'}>{zh ? '选题簿' : 'Essay ideas'}</a>
+    <a href={author.data.socials?.github}>GitHub</a>
+    <a href={zh?'/zh/subscribe':'/subscribe'}>RSS</a>
+    <a href={language.href} lang={language.otherLang} data-language-switch>{language.translated ? (zh ? 'English' : '中文') : (zh ? 'English · Home' : '中文 · 首页')}</a>
+  </nav>
 </footer>
-
 <style>
-  footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-block: var(--space-xs) var(--page-offset-bottom);
-
-    @media (width >= 40rem) {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-
-    p {
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-    }
-  }
+  footer { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:24px 0 30px; border-top:1px solid var(--border); font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); }nav { display:flex; flex-wrap:wrap; gap:22px; }a { color:var(--muted-foreground); }@media(max-width:600px) { footer { align-items:start; flex-direction:column; gap:20px; } }
 </style>

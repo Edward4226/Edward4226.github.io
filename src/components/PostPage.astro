@@ -1,240 +1,144 @@
 ---
-import MetaPost from "@/components/MetaPost.astro"
-import Newsletter from "@/components/Newsletter.astro"
-import PostActions from "@/components/PostActions.astro"
-import ScrollToTop from "@/components/ScrollToTop.astro"
-import TableOfContents from "@/components/TableOfContents.astro"
-import Layout from "@/layouts/Layout.astro"
-import { pageTitle, postSlug } from "@/lib/content"
-import { formatDate } from "@/lib/utils"
-import { type Lang, ui, blogHref, postHref } from "@/i18n"
-import { Image } from "astro:assets"
-import { getCollection, getEntries, render, type CollectionEntry } from "astro:content"
-
-type Props = {
-  post: CollectionEntry<"blog">
-  prev?: CollectionEntry<"blog">
-  next?: CollectionEntry<"blog">
-}
-
-const { post, prev, next } = Astro.props
-const lang = (post.data.lang ?? "en") as Lang
-const tr = ui[lang]
-
+import AuthorNote from '@/components/AuthorNote.astro'
+import WritingHeader from '@/components/WritingHeader.astro'
+import MetaPost from '@/components/MetaPost.astro'
+import Newsletter from '@/components/Newsletter.astro'
+import ScrollToTop from '@/components/ScrollToTop.astro'
+import TableOfContents from '@/components/TableOfContents.astro'
+import BlogCard from '@/components/BlogCard.astro'
+import Layout from '@/layouts/Layout.astro'
+import { pageTitle, postSlug, getPosts, readingMinutes } from '@/lib/content'
+import { dossierFor, getDossiers, dossierHref } from '@/lib/dossiers'
+import { formatDate } from '@/lib/utils'
+import { type Lang, ui, blogHref, postHref, aboutHref } from '@/i18n'
+import { Image } from 'astro:assets'
+import { getEntries, render, type CollectionEntry } from 'astro:content'
+type Props = { post: CollectionEntry<'blog'>; prev?: CollectionEntry<'blog'>; next?: CollectionEntry<'blog'> }
+const { post } = Astro.props
+const lang = post.data.lang as Lang, zh = lang === 'zh', tr = ui[lang]
 const { Content, headings } = await render(post)
 const authors = await getEntries(post.data.authors)
-
-const tocHeadings = headings.filter(
-  ({ depth, text }) => depth >= 2 && depth <= 4 && text.trim(),
-)
-const sections = [
-  { id: undefined, label: post.data.title, open: true, headings: tocHeadings },
-]
-const hasToc = tocHeadings.length > 0
-
-const slug = postSlug(post)
-const body = post.body ?? ""
-const minutes =
-  lang === "zh"
-    ? Math.max(1, Math.round(body.length / 400))
-    : Math.max(1, Math.round(body.trim().split(/\s+/).length / 220))
-const words =
-  lang === "zh"
-    ? body.replace(/\s+/g, "").length
-    : body.trim().split(/\s+/).filter(Boolean).length
-const otherLang: Lang = lang === "zh" ? "en" : "zh"
-const allPosts = await getCollection("blog")
-const sibling = post.data.urlSlug
-  ? allPosts.find(
-      (p) =>
-        p.data.urlSlug === post.data.urlSlug &&
-        (p.data.lang ?? "en") === otherLang &&
-        !p.data.draft,
-    )
-  : undefined
-const otherLangHref = sibling ? postHref(otherLang, postSlug(sibling)) : null
-const authorNames = authors.map((a) => a.data.name).join(", ")
-const citation =
-  lang === "zh"
-    ? `${authorNames},《${post.data.title}》,${tr.citeSource},${formatDate(post.data.date)}`
-    : `${authorNames}, "${post.data.title}," ${tr.citeSource}, ${formatDate(post.data.date)}`
-
-const crumbs = [{ label: post.data.title, href: postHref(lang, slug) }]
+const tocHeadings = headings.filter(({depth,text}) => depth >= 2 && depth <= 3 && text.trim())
+const sections = [{ label:post.data.title, headings:tocHeadings }]
+const hasToc = post.data.kind === 'essay' && tocHeadings.length > 1
+const slug = postSlug(post), body = post.body ?? ''
+const words = zh ? body.replace(/\s+/g,'').length : body.trim().split(/\s+/).filter(Boolean).length
+const otherLang: Lang = zh ? 'en' : 'zh'
+const sibling = (await getPosts(otherLang)).find(p => postSlug(p) === slug && !p.data.draft)
+const authorNames = authors.map(a => a.data.name).join(', ')
+const citation = zh ? `${authorNames}，《${post.data.title}》，${tr.citeSource}，${formatDate(post.data.date)}` : `${authorNames}, "${post.data.title}," ${tr.citeSource}, ${formatDate(post.data.date)}`
+const topicInfo = dossierFor(post.data.dossier)
+const topic = (await getDossiers(lang)).find(topic => topic.slug === topicInfo?.slug)
+const readingIndex = topic?.readingOrder.findIndex(p => p.id === post.id) ?? -1
+const nextInTopic = readingIndex >= 0 ? topic?.readingOrder[readingIndex+1] : undefined
+const related = (await getPosts(lang)).filter(p => p.id !== post.id && p.data.kind !== 'signal' && !p.data.draft && p.id !== nextInTopic?.id)
+  .map(p => ({ post:p, score:(dossierFor(p.data.dossier)?.slug && dossierFor(p.data.dossier)?.slug === topicInfo?.slug ? 4 : 0) + (p.data.tags ?? []).filter(tag => post.data.tags?.includes(tag)).length }))
+  .filter(item => item.score > 0).sort((a,b) => b.score-a.score).slice(0,2).map(item => item.post)
 ---
-
-<Layout crumbs={crumbs}>
+<Layout>
   <MetaPost slot="head" post={post} />
-  {hasToc && (
-      <TableOfContents slot="toc" title={post.data.title} sections={sections} />
-    )}
-  <PostActions slot="actions" prev={prev} next={next} />
+  {hasToc && <TableOfContents slot="toc" title={post.data.title} sections={sections} desktopOnly />}
   <ScrollToTop floating />
-  <article data-url={postHref(lang, slug)} data-title={pageTitle(post.data.title, lang)}>
-    <header>
-      {post.data.draft && <p class="draft-note">编辑预览 · 此稿尚未定稿，仅在本地开发预览中显示。</p>}
-      <h1>{post.data.title}</h1>
-      <post-meta>
-        {authorNames && <post-authors>{authorNames}</post-authors>}
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        <reading-time>{tr.minRead(minutes)}</reading-time>
-        <span>{post.data.kind === "signal" ? (lang === "zh" ? "短札" : "Signal") : (lang === "zh" ? "长文" : "Essay")}</span>
-        {post.data.updated && <span>{lang === "zh" ? "更新于 " : "Updated "}{formatDate(post.data.updated)}</span>}
-        <word-count>{tr.wordCount(words)}</word-count>
-        {post.data.tags && (
-          <post-tags>
-            {post.data.tags.map((tag) => (
-              <span>#{tag}</span>
-            ))}
-          </post-tags>
-        )}
-        {post.data.dataAsOf && <data-asof>{tr.dataAsOf(post.data.dataAsOf)}</data-asof>}
-        <button class="cite-btn" data-cite={citation} data-done={tr.cited}>{tr.cite}</button>
-        <a href={`${postHref(lang, slug)}.md`}>Markdown</a>
-        {otherLangHref && (
-          <a class="lang-version-link" href={otherLangHref}>{tr.readInLang}</a>
-        )}
-      </post-meta>
-      <p>{post.data.description}</p>
-    </header>
-    {post.data.image && (
-      <post-banner>
-        <Image src={post.data.image} alt={post.data.title} width={1200} height={630} priority />
-      </post-banner>
-    )}
+  <article data-url={postHref(lang,slug)} data-title={pageTitle(post.data.title,lang)}>
+    <nav class="breadcrumb" aria-label={zh ? '文章位置' : 'Breadcrumb'}><a href={blogHref(lang)}>{zh ? '文章' : 'Writing'}</a>{topic && <><span aria-hidden="true">/</span><a href={dossierHref(lang,topic.slug)}>{topic.title}</a></>}</nav>
+    <WritingHeader kind={post.data.kind} lang={lang} title={post.data.title} description={post.data.description}>
+      {post.data.draft && <p class="draft-note">{zh ? '编辑预览 · 此稿尚未定稿。' : 'Editorial preview · Draft.'}</p>}
+      <div class="article-meta">{authorNames && <a href={aboutHref(lang)}>{authorNames}</a>}<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{tr.minRead(readingMinutes(post))}</span></div>
+      {sibling && <a class="translation" href={postHref(otherLang,postSlug(sibling))} lang={otherLang}>{tr.readInLang} ↗</a>}
+    </WritingHeader>
+    {hasToc && <TableOfContents title={post.data.title} sections={sections} mobileOnly />}
+    {post.data.image && <post-banner><Image src={post.data.image} alt={post.data.title} width={1200} height={630} priority /></post-banner>}
     <prose-content>
       <Content />
-      {post.data.sources?.length && <section aria-label={lang === "zh" ? "来源" : "Sources"}>
-        <h2>{lang === "zh" ? "来源" : "Sources"}</h2>
-        <ul>{post.data.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
-      </section>}
-      {post.data.changeMyMind && <section><h2>{lang === "zh" ? "什么会改变我的判断" : "What would change my mind"}</h2><p>{post.data.changeMyMind}</p></section>}
-      {post.data.revisions?.length && <section><h2>{lang === "zh" ? "修订记录" : "Revision history"}</h2><ul>{post.data.revisions.map(revision => <li><time datetime={revision.date.toISOString()}>{formatDate(revision.date)}</time> — {revision.note}</li>)}</ul></section>}
+      {!!post.data.sources?.length && <section class="endnote" aria-label={zh?'来源':'Sources'}><h2>{zh?'来源与延伸阅读':'Sources and further reading'}</h2><ul>{post.data.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul></section>}
+      {post.data.changeMyMind && <section class="endnote"><h2>{zh?'什么会改变我的判断':'What would change my mind'}</h2><p>{post.data.changeMyMind}</p></section>}
+      {!!post.data.revisions?.length && <section class="endnote"><h2>{zh?'修订记录':'Revision history'}</h2><ul>{post.data.revisions.map(revision => <li><time datetime={revision.date.toISOString()}>{formatDate(revision.date)}</time> — {revision.note}</li>)}</ul></section>}
     </prose-content>
+    <footer class="article-details">
+      <div class="details-meta"><span>{tr.wordCount(words)}</span>{post.data.dataAsOf && <span>{tr.dataAsOf(post.data.dataAsOf)}</span>}{post.data.updated && <span>{zh?'实质更新于 ':'Updated '}{formatDate(post.data.updated)}</span>}</div>
+      {!!post.data.tags?.length && <div class="tags">{post.data.tags.map(tag => <a href={`${blogHref(lang)}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>}
+      <details class="article-tools"><summary>{zh ? '分享与引用' : 'Share and cite'}</summary><div><button type="button" data-copy-link data-done={zh?'已复制链接':'Link copied'}>{zh?'复制链接':'Copy link'}</button><button type="button" class="cite-btn" data-cite={citation} data-done={tr.cited}>{tr.cite}</button><a href={`${postHref(lang,slug)}.md`}>Markdown</a></div><p class="copy-status" role="status" aria-live="polite"></p></details>
+    </footer>
   </article>
+  <AuthorNote lang={lang}/>
+  <section class="continue-reading" aria-labelledby="continue-title"><p class="eyebrow">{zh?'读到这里，还可以':'Keep reading'}</p><h2 id="continue-title">{zh?'继续读下去':'Continue the thread'}</h2>
+    {nextInTopic && <div class="next-piece"><p>{zh?'本专题下一篇':'Next in this topic'}</p><h3><a href={postHref(lang,postSlug(nextInTopic))}>{nextInTopic.data.title} →</a></h3><p>{nextInTopic.data.recommendation ?? nextInTopic.data.description}</p></div>}
+    {related.length > 0 && <ul>{related.map(post => <BlogCard post={post} lang={lang} />)}</ul>}
+    <div class="continue-links">{topic && <a href={dossierHref(lang,topic.slug)}>{zh ? `专题导读：${topic.title}` : `Reading guide: ${topic.title}`} →</a>}<a href={blogHref(lang)}>{zh?'回到全部文章':'All writing'} →</a></div>
+    <p class="follow-note">{zh?'有新文章时，通过 RSS 继续关注。':'Follow new pieces via RSS.'} <a href={zh?'/zh/subscribe':'/subscribe'}>{zh?'订阅 RSS':'Subscribe'} ↗</a></p>
+  </section>
   <Newsletter lang={lang} />
 </Layout>
-
 <script>
-  document.querySelectorAll<HTMLButtonElement>(".cite-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const cite = `${btn.dataset.cite}. ${location.origin}${location.pathname}`
-      const done = btn.dataset.done ?? "Copied"
-      try {
-        await navigator.clipboard.writeText(cite)
-        const original = btn.textContent
-        btn.textContent = done
-        setTimeout(() => {
-          btn.textContent = original
-        }, 1600)
-      } catch {
-        prompt(cite, cite)
-      }
-    })
-  })
-
-  const articleEl = document.querySelector("article")
-  const proseEl = articleEl?.querySelector("prose-content")
-  if (articleEl && proseEl) {
-    document.addEventListener("copy", (e) => {
-      const sel = window.getSelection()
-      if (!sel || sel.isCollapsed || !sel.anchorNode) return
-      const picked = sel.toString()
-      if (picked.length < 60 || !proseEl.contains(sel.anchorNode)) return
-      const title = articleEl.getAttribute("data-title") ?? document.title
-      const url = location.origin + location.pathname
-      const zh = document.documentElement.lang.startsWith("zh")
-      const credit = zh
-        ? `\n\n— 来源:《${title}》 ${url}`
-        : `\n\n— Source: "${title}" ${url}`
-      e.clipboardData?.setData("text/plain", picked + credit)
-      e.preventDefault()
-    })
+  document.querySelectorAll<HTMLButtonElement>('.cite-btn, [data-copy-link]').forEach(button => button.addEventListener('click', async () => {
+    const url = `${location.origin}${location.pathname}`
+    const text = button.dataset.cite ? `${button.dataset.cite}. ${url}` : `${url}${location.hash}`
+    try {
+      await navigator.clipboard.writeText(text)
+      document.querySelector('.copy-status')!.textContent = button.dataset.done ?? 'Copied'
+    } catch { prompt(document.documentElement.lang.startsWith('zh') ? '复制以下内容' : 'Copy the text below', text) }
+  }))
+  const zh = document.documentElement.lang.startsWith('zh')
+  const imgs = [...document.querySelectorAll<HTMLImageElement>('prose-content img')]
+  for (const img of imgs) {
+    const fallback = document.createElement('span')
+    fallback.className = 'image-fallback'
+    fallback.hidden = true
+    fallback.textContent = `${zh ? '图片暂时无法加载' : 'Image unavailable'}${img.alt ? ` · ${img.alt}` : ''}`
+    img.after(fallback)
+    const failed = () => { img.hidden = true; fallback.hidden = false }
+    img.addEventListener('error', failed)
+    img.addEventListener('load', () => { img.hidden = false; fallback.hidden = true })
+    if (img.complete && !img.naturalWidth) failed()
   }
-</script>
-
-<style>
-  header {
-    margin-block-end: var(--space-m);
-
-    h1 {
-      font-size: var(--step-3);
-      line-height: calc(var(--leading-offset) + 1em);
-      font-weight: var(--font-weight-medium);
-    }
-
-    post-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-3xs);
-      margin-block-start: var(--space-3xs);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-
-      > * + *::before {
-        content: "·";
-        margin-inline-end: var(--space-3xs);
-      }
-
-      post-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3xs);
-        color: var(--muted-foreground);
-      }
-
-      .lang-version-link {
-        color: var(--muted-foreground);
-
-        &:hover {
-          color: var(--accent);
-        }
-      }
-
-      .cite-btn {
-        font: inherit;
-        color: var(--muted-foreground);
-        background: none;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-        text-decoration: underline;
-        text-decoration-color: color-mix(
-          in oklab,
-          var(--muted-foreground) 40%,
-          transparent
-        );
-        text-underline-offset: 0.15em;
-
-        &:hover {
-          color: var(--accent);
-        }
+  for (const [index, table] of [...document.querySelectorAll<HTMLTableElement>('prose-content table')].entries()) {
+    const container = table.closest<HTMLElement>('wide-block') ?? document.createElement('div')
+    if (!container.isConnected) { table.before(container); container.append(table) }
+    container.classList.add('table-scroll')
+    const hint = document.createElement('p')
+    hint.className = 'table-hint'
+    hint.id = `table-hint-${index}`
+    hint.textContent = zh ? '表格可横向滑动；键盘聚焦后可用左右方向键。' : 'Scroll sideways; use arrow keys when the table is focused.'
+    container.before(hint)
+    const update = () => {
+      const overflow = container.scrollWidth > container.clientWidth + 1
+      hint.hidden = !overflow
+      if (overflow) {
+        container.tabIndex = 0
+        container.setAttribute('role', 'region')
+        container.setAttribute('aria-label', table.caption?.textContent || (zh ? '可横向滚动的表格' : 'Scrollable table'))
+        container.setAttribute('aria-describedby', hint.id)
+      } else {
+        for (const attribute of ['tabindex','role','aria-label','aria-describedby']) container.removeAttribute(attribute)
       }
     }
-
-    > p {
-      margin-block-start: var(--space-2xs);
-      font-size: var(--step--1);
-      color: var(--muted-foreground);
-    }
+    const observer = new ResizeObserver(update)
+    observer.observe(container)
+    observer.observe(table)
+    update()
   }
-
-  post-banner {
-    display: block;
-    margin-block-end: var(--space-m);
-
-    :global(img) {
-      inline-size: 100%;
-      block-size: auto;
-    }
-  }
-</style>
-
-<script>
-  // lazy image zoom: load medium-zoom only when the article actually has images
-  const imgs = document.querySelectorAll("prose-content img")
   if (imgs.length > 0) {
-    const { default: mediumZoom } = await import("medium-zoom")
-    mediumZoom(imgs as NodeListOf<HTMLElement>, { margin: 24 })
+    const { default:mediumZoom } = await import('medium-zoom')
+    const zoomable = imgs.filter(img => !img.closest('a') && !img.hidden)
+    const zoom = mediumZoom(zoomable, { margin:24, background:'var(--background)' })
+    for (const img of zoomable) {
+      img.tabIndex = 0
+      img.setAttribute('role', 'button')
+      img.setAttribute('aria-label', `${zh ? '放大图片' : 'Enlarge image'}${img.alt ? `：${img.alt}` : ''}`)
+      img.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        zoom.open({ target:img })
+      })
+      img.addEventListener('medium-zoom:closed', () => img.focus({ preventScroll:true }))
+    }
   }
 </script>
+<style>
+  .breadcrumb { display:flex; gap:12px; flex-wrap:wrap; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); margin-bottom:30px; }.breadcrumb a { color:var(--muted-foreground); }.eyebrow { font-family:var(--font-sans); font-size:12px; color:var(--accent); }
+  .article-meta { display:flex; flex-wrap:wrap; gap:18px; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); margin-top:24px; }.article-meta a { color:var(--foreground); }.translation { display:inline-block; margin-top:16px; font-family:var(--font-sans); font-size:12px; }.draft-note { padding:12px; background:var(--muted); font-size:14px; }
+  post-banner { display:block; margin-bottom:32px; }post-banner :global(img) { width:100%; height:auto; }.endnote { border-top:1px solid var(--border); padding-top:24px; margin-top:36px; }
+  .article-details { border-top:1px solid var(--border); padding-top:24px; margin-top:40px; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); }.details-meta,.tags { display:flex; flex-wrap:wrap; gap:14px; line-height:1.8; }.tags { margin-top:18px; }.tags a { color:var(--muted-foreground); }.article-tools { margin-top:24px; }.article-tools summary { cursor:pointer; width:fit-content; }.article-tools>div { display:flex; gap:24px; flex-wrap:wrap; margin-top:18px; }.article-tools button { cursor:pointer; color:var(--accent); }.copy-status { margin-top:12px; }
+  .continue-reading { border-top:1px solid var(--border); padding-top:32px; margin-top:40px; }.continue-reading h2 { font-size:28px; margin-top:12px; }.next-piece { margin-top:24px; padding:24px; background:var(--muted); }.next-piece>p { font-size:14px; color:var(--muted-foreground); line-height:1.8; }.next-piece h3 { font-size:23px; line-height:1.5; margin-block:14px; }.next-piece h3 a { color:var(--foreground); }.continue-links { display:flex; flex-direction:column; align-items:start; gap:14px; font-size:14px; margin-top:26px; }.follow-note { margin-top:32px; font-size:14px; color:var(--muted-foreground); line-height:1.8; }
+  @media(max-width:600px) { .breadcrumb { margin-bottom:24px; }.article-meta { gap:14px; } }
+</style>

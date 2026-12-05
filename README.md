@@ -1,12 +1,12 @@
 # 「枢机」
 
-在不确定的世界里,留下一些确定的判断。
+Edward 的个人刊物：写 AI、工作方式，以及变化中的人。
 
-一个数据驱动的中文个人博客:寻找那些数据已经转向、共识尚未跟上的边界,把判断写下来,留给时间检验。
+以文章推荐为主的中英双语个人网站，包含长短文章、独立随想、全文搜索与专题导读。
 
 - 线上地址:https://edward4226.github.io
 - 技术栈:[Astro](https://astro.build) 静态站,基于 [astro-erudite](https://github.com/jktrn/astro-erudite)(MIT)二次开发
-- 设计:宋体衬线 + 暖棕褐强调色,固定深色(暖墨黑),无主题切换;参考 [stephango.com](https://stephango.com) 与 [oscarmoxon.com](https://www.oscarmoxon.com) 的排版语言
+- 设计:衬线正文与清晰的信息层级；深色、纸张、浅色三种阅读外观，首次访问默认深色，浏览器保存读者的选择
 - 写一篇文章:在 `src/content/blog/<slug>/index.md` 新建 Markdown,frontmatter 含 `title / description / date / tags / authors / dataAsOf`,推送到 main 即自动部署
 
 ## 本地开发

@@ -1,0 +1,13 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import MetaPage from '@/components/MetaPage.astro'
+import Thoughts from '@/components/Thoughts.astro'
+import { getPosts } from '@/lib/content'
+export async function getStaticPaths() {
+  const posts = (await getPosts('en')).filter(post => post.data.kind === 'signal')
+  const pages = Math.max(1, Math.ceil(posts.length / 20))
+  return Array.from({length:pages}, (_,i) => ({params:{page:i ? String(i+1) : undefined},props:{posts:posts.slice(i*20,(i+1)*20),page:i+1,pages}}))
+}
+const {posts,page,pages} = Astro.props
+---
+<Layout><MetaPage slot="head" title={page > 1 ? `Thoughts · ${page}` : 'Thoughts'} /><Thoughts lang="en" posts={posts} page={page} pages={pages} /></Layout>

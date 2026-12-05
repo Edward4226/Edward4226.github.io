@@ -1,0 +1,32 @@
+---
+import WritingHeader from './WritingHeader.astro'
+import ThoughtItem from './ThoughtItem.astro'
+import { type Lang, postHref } from '@/i18n'
+type Props = {lang:Lang}
+const {lang} = Astro.props, zh = lang === 'zh'
+const date = new Date('2026-10-08T00:00:00+08:00')
+---
+<header class="preview-heading"><p>{zh?'版式预览':'Format preview'}</p><h1>{zh?'文字有长短，阅读有节奏。':'Different lengths, different rhythms.'}</h1><p>{zh?'下面的短篇文章与随想是示例文字，用于检查阅读效果，不作为正式内容发表。':'The short essay and thoughts below are sample text for reviewing the layout, not published entries.'}</p></header>
+<section class="format-section"><p class="section-label">01 / {zh?'文章':'Article'}</p><h2>{zh?'给一个问题充分展开的空间。':'Room to develop an argument.'}</h2><p class="explanation">{zh?'保留大标题、导语、阅读时间、章节目录，以及文末的来源与延伸阅读。约 3000–7000 字只是参考，不限制长度。':'A full title, introduction, reading time, chapter navigation, and sources. Length is a guideline, never a constraint.'}</p><a class="example-link" href={postHref(lang,'diploma-futures')}>{zh?'打开现有长文，查看完整排版':'Open the existing essay to see the full layout'} →</a></section>
+<section class="format-section"><p class="section-label">{zh?'文章 · 短篇示例':'Short essay · sample text'}</p>
+  <WritingHeader heading="h2" kind="note" lang={lang} title={zh?'工具切换，为什么会让工作变慢？':'Why switching tools can slow work down'} description={zh?'每次切换时重新解释目标，可能比工具数量本身更值得留意。':'Some ideas need a few paragraphs, without becoming a full-length essay.'} />
+  <prose-content>
+    {zh ? <>
+      <p>记下一句话之后，常常会发现，它还欠一个例子。</p>
+      <p>比如“工具越多，工作越慢”。单独放在那里，听起来很痛快。但到底是什么工作？是整理资料、剪视频，还是和别人确认一件事？如果不补上这些条件，这句话就只能表达一种情绪，很难让读者判断它和自己的经验有没有关系。</p>
+      <p>这时候，我更愿意继续写几段。说说当时在做什么，哪一步开始反复切换，最后又是怎样解决的。也许真正让人变慢的，并不是工具数量，而是每换一次工具，都得重新解释一遍目标。</p>
+      <p>写到这里，原来的那句判断就发生了变化。它变得不那么响亮，却更具体了。读者可以拿自己的经历来对照，也可以指出：换一个场景，这个结论可能根本不成立。</p>
+      <p>一篇短文章也可以这样成立。留下足够的细节，让别人知道这句话从哪里来，然后在意思说完的地方停下来。</p>
+    </> : <>
+      <p>After writing down a sentence, I often notice that it still needs an example.</p><p>“More tools make work slower” sounds decisive. But what kind of work? Organizing research, editing a video, or agreeing on a decision? Without those details, the sentence expresses a mood more readily than an idea someone can examine.</p><p>A few more paragraphs can describe the task, the moment switching became repetitive, and what finally helped. Perhaps the problem was not the number of tools, but having to explain the goal again at every handoff.</p><p>The original claim has changed. It is less striking, but more specific. A reader can compare it with their own experience, or point out a situation where it fails completely.</p><p>That is what a short essay can hold: a little more context than a passing thought, without stretching a small observation into a long argument. Give the reader enough detail to see where the thought came from, then stop when it is finished.</p>
+    </>}
+  </prose-content>
+</section>
+<section class="format-section"><p class="section-label">02 / {zh?'随想 · 以下为示例':'Thoughts · sample text'}</p><h2>{zh?'几句话，直接读完。':'A few sentences, read in place.'}</h2><p class="explanation">{zh?'不要求标题，不显示“1 分钟阅读”。需要尖锐一点时，标记为「暴论」；普通观察则保持安静。':'No title required, and no one-minute reading estimate. A hot take can carry a small label; an ordinary observation needs none.'}</p>
+  <ThoughtItem lang={lang} date={date} example><p>{zh?'有时候，一篇文章最值得保留的并不是结论，而是作者改过一次主意的地方。那里通常能看见：一个判断原来靠什么站住，又被什么动摇。':'Sometimes the most useful part of an essay is where the writer changes their mind. It reveals what held a judgment up, and what was strong enough to disturb it.'}</p></ThoughtItem>
+  <ThoughtItem lang={lang} date={date} hotTake example><p>{zh?'如果一个效率工具需要我每天花半小时维护它的仪式感，那它大概已经成了我的第二份工作。':'If a productivity tool needs half an hour of daily ritual to keep it running, it has probably become my second job.'}</p></ThoughtItem>
+</section>
+<style>
+  .preview-heading { padding:24px; border:1px solid var(--border); background:var(--muted); margin-bottom:40px; }.preview-heading>p {font-size:13px;line-height:1.9;color:var(--muted-foreground);}.preview-heading>p:first-child {color:var(--accent);font-family:var(--font-sans);}.preview-heading h1 {font-size:27px;line-height:1.5;margin-block:12px;}
+  .format-section {margin-block:40px;padding-bottom:36px;border-bottom:1px solid var(--border);}.section-label {font-family:var(--font-sans);font-size:12px;color:var(--muted-foreground);margin-bottom:28px;}.format-section>h2 {font-size:26px;line-height:1.5;}.explanation {font-size:15px;line-height:1.9;color:var(--muted-foreground);margin-top:16px;}.example-link {display:inline-block;margin-top:20px;font-size:14px;}
+</style>

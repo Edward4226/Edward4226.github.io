@@ -1,0 +1,26 @@
+---
+import AuthorNote from '@/components/AuthorNote.astro'
+import Layout from '@/layouts/Layout.astro'
+import MetaPost from './MetaPost.astro'
+import ThoughtCard from './ThoughtCard.astro'
+import { getPosts, postSlug } from '@/lib/content'
+import { postHref } from '@/i18n'
+import type { CollectionEntry } from 'astro:content'
+type Props = {post:CollectionEntry<'blog'>}
+const {post} = Astro.props, zh = post.data.lang === 'zh'
+const prefix = zh ? '/zh' : ''
+const otherLang = zh ? 'en' : 'zh'
+const sibling = (await getPosts(otherLang)).find(p => postSlug(p) === postSlug(post) && !p.data.draft)
+---
+<Layout>
+  <MetaPost slot="head" post={post} />
+  <nav class="back"><a href={`${prefix}/thoughts`}>← {zh?'全部随想':'All thoughts'}</a></nav>
+  <h1 class="sr-only">{post.data.title}</h1>
+  <ThoughtCard post={post} />
+  {sibling && <a class="translation" href={postHref(otherLang,postSlug(sibling))} lang={otherLang}>{zh?'Read in English':'阅读中文版'} ↗</a>}
+  <AuthorNote lang={post.data.lang}/>
+  <p class="follow">{zh?'一些观察、短评和判断，在这里直接读完。':'Observations, short comments, and judgments, each complete on its own.'}<a href={`${prefix}/subscribe`}>{zh?'订阅随想':'Subscribe to thoughts'} ↗</a></p>
+</Layout>
+<style>
+  .back,.translation,.follow { font-family:var(--font-sans); font-size:13px; line-height:1.9; }.back a {color:var(--muted-foreground);}.follow {color:var(--muted-foreground); margin-top:30px;}.follow a {display:block;margin-top:12px;}.translation {display:inline-block;margin-top:20px;}
+</style>

@@ -6,7 +6,7 @@ Edward 的个人刊物：写 AI、工作方式，以及变化中的人。
 
 - 线上地址:https://edward4226.github.io
 - 技术栈:[Astro](https://astro.build) 静态站,基于 [astro-erudite](https://github.com/jktrn/astro-erudite)(MIT)二次开发
-- 设计:衬线正文与清晰的信息层级；深色、纸张、浅色三种阅读外观，首次访问默认深色，浏览器保存读者的选择
+- 设计:衬线正文与清晰的信息层级；纯黑、灰色、纸张三种阅读外观，首次访问默认纯黑，浏览器保存读者的选择
 - 写一篇文章:在 `src/content/blog/<slug>/index.md` 新建 Markdown,frontmatter 含 `title / description / date / tags / authors / dataAsOf`,推送到 main 即自动部署
 
 ## 本地开发

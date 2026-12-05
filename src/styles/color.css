@@ -14,50 +14,54 @@
   --color-neutral-900: oklch(20.5% 0 0);
   --color-neutral-950: oklch(14.5% 0 0);
 
-  /* Original 年鉴旧纸 palette; retained for the paper reading appearance. */
-  --paper-bg:       oklch(95.5% 0.025 95);
-  --paper-ink:      oklch(27% 0.018 70);
-  --paper-strong:   oklch(23% 0.018 70);
-  --paper-surface:  oklch(91% 0.025 95);
-  --paper-muted-fg: oklch(43% 0.022 80);
-  --paper-border:   oklch(85.5% 0.025 95);
-  --paper-ring:     oklch(52% 0.03 90);
+  /* Neutral warm paper, without a texture layer. */
+  --paper-bg:       #edece6;
+  --paper-ink:      #34332f;
+  --paper-strong:   #292824;
+  --paper-surface:  #e2e0d8;
+  --paper-muted-fg: #5e5c55;
+  --paper-border:   #bbb9af;
+  --paper-ring:     #746d5e;
 
-  --background:         #11110f;
-  --foreground:         #e9e7df;
-  --primary:            light-dark(var(--paper-strong),   var(--color-neutral-200));
-  --primary-foreground: light-dark(var(--paper-bg),       var(--color-neutral-900));
-  --muted:              light-dark(var(--paper-surface),  var(--color-neutral-800));
-  --muted-foreground:   light-dark(var(--paper-muted-fg), var(--color-neutral-400));
-  --destructive:        light-dark(var(--color-red-600),  var(--color-red-400));
-  --border:             light-dark(var(--paper-border),   var(--color-neutral-800));
-  --ring:               light-dark(var(--paper-ring),     var(--color-neutral-500));
-  /* warm accent: terracotta on paper / warm tan on dark (oscarmoxon-inspired) */
+  --background:         #000000;
+  --foreground:         #e4e6e8;
+  --primary:            var(--color-neutral-200);
+  --primary-foreground: var(--color-neutral-900);
+  --muted:              #141414;
+  --muted-foreground:   #adb5bf;
+  --destructive:        var(--color-red-400);
+  --border:             #343434;
+  --ring:               #8f9eab;
   --accent:             #d29578;
+  --code-background:    var(--muted);
 
   color-scheme: dark;
 }
 
-
-/* Restore the original light accent (9412b75), with the existing neutral
-   tokens for plain light mode. No new palette is introduced. */
-:root[data-theme="light"],
-:root[data-theme="paper"] {
-  color-scheme: light;
-  --background: var(--color-neutral-50);
-  --foreground: var(--paper-ink);
-  --primary: var(--paper-strong);
-  --primary-foreground: var(--color-neutral-50);
-  --muted: var(--color-neutral-100);
-  --border: var(--color-neutral-200);
-  --accent: oklch(44% 0.12 48);
+/* The previously published dark palette, including its surface hierarchy. */
+:root[data-theme="gray"] {
+  --background: #11110f;
+  --foreground: #e9e7df;
+  --muted: var(--color-neutral-800);
+  --muted-foreground: var(--color-neutral-400);
+  --border: var(--color-neutral-800);
+  --ring: var(--color-neutral-500);
+  --code-background: color-mix(in oklab, var(--muted) 25%, transparent);
 }
 
 :root[data-theme="paper"] {
+  color-scheme: light;
   --background: var(--paper-bg);
+  --foreground: var(--paper-ink);
+  --primary: var(--paper-strong);
   --primary-foreground: var(--paper-bg);
   --muted: var(--paper-surface);
+  --muted-foreground: var(--paper-muted-fg);
+  --destructive: var(--color-red-600);
   --border: var(--paper-border);
+  --ring: var(--paper-ring);
+  --accent: oklch(44% 0.12 48);
+  --code-background: #f0efe9;
 }
 
 *,

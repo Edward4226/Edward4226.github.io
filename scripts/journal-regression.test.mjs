@@ -2,6 +2,18 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 
+test('首次访问从纯黑开始，中英文页面都能切回旧暗灰和纸张', () => {
+  for (const path of ['dist/index.html', 'dist/zh/index.html']) {
+    const page = readFileSync(path, 'utf8')
+    assert.match(page, /<html\b[^>]*data-theme="dark"/)
+    const color = page.match(/<meta\b[^>]*name="theme-color"[^>]*content="([^"]+)"/)?.[1]
+    assert.ok(['#000000', '#000'].includes(color), '首次绘制的浏览器底色应是纯黑')
+    const selector = page.match(/<select\b[^>]*id="reading-theme"[^>]*>([\s\S]*?)<\/select>/)?.[1]
+    assert.ok(selector)
+    assert.deepEqual([...selector.matchAll(/<option\b[^>]*value="([^"]+)"/g)].map(match => match[1]), ['dark', 'gray', 'paper'])
+  }
+})
+
 test('按年份浏览时，每条公开内容在对应语言归档内有独立的永久链接', () => {
   const index = JSON.parse(readFileSync('dist/search.json', 'utf8'))
   for (const lang of ['zh', 'en']) {
@@ -83,10 +95,11 @@ test('选题主题入口带读者到对应问题，原有深链接与双语内�
     for (const id of ['essays', 'explorations', ...originalIds]) assert.ok(html.includes(`id="${id}"`), `${lang} 保留 #${id}`)
     for (const topic of topics) {
       assert.ok(html.includes(`href="#essays-${topic}"`), `${lang} 有直接主题入口 ${topic}`)
-      const group = html.match(new RegExp(`<div[^>]*id="essays-${topic}"[\\s\\S]*?(?=<div[^>]*id="essays-|<section[^>]*id="explorations")`))?.[0]
+      const group = html.match(new RegExp(`<section[^>]*id="essays-${topic}"[\\s\\S]*?</section>`))?.[0]
       assert.ok(group, `${lang} 入口指向实际长文分组 ${topic}`)
-      for (const idea of ideas.essays.filter(idea => idea.topic === topic)) {
+      for (const idea of [...ideas.essays, ...ideas.explorations].filter(idea => idea.topic === topic)) {
         assert.ok(group.includes(`id="${idea.id}"`), `${lang} 在主题下找到 ${idea.id}`)
+        assert.match(group, new RegExp(`<details\\b(?![^>]*\\bopen\\b)[^>]*id="${idea.id}"`), `${lang} 默认收起 ${idea.id} 的笔记`)
         assert.ok(group.includes(idea[lang].question), `${lang} 显示对应语言的问题`)
       }
     }

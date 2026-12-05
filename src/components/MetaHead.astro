@@ -36,16 +36,19 @@ const absoluteHref = (path:string) => new URL(`${path.replace(/\/+$/,'')}/`, Ast
     content="telephone=no,date=no,address=no,email=no,url=no"
   >
 
-  <meta name="theme-color" content="#11110f">
+  <meta name="theme-color" content="#000000">
   <script is:inline>
     (() => {
       let theme = 'dark'
       try {
         const saved = localStorage.getItem('theme')
-        if (['dark', 'paper', 'light'].includes(saved)) theme = saved
+        if (saved === 'light') {
+          theme = 'paper'
+          localStorage.setItem('theme', theme)
+        } else if (['dark', 'gray', 'paper'].includes(saved)) theme = saved
       } catch {}
       document.documentElement.dataset.theme = theme
-      document.querySelector('meta[name="theme-color"]').content = {dark:'#11110f',paper:'oklch(95.5% 0.025 95)',light:'oklch(98.5% 0 0)'}[theme]
+      document.querySelector('meta[name="theme-color"]').content = {dark:'#000000',gray:'#11110f',paper:'#edece6'}[theme]
     })()
   </script>
 

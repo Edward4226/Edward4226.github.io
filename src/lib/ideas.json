@@ -1,30 +1,30 @@
 {
-  "updated": "2026-11-07",
+  "updated": "2026-12-05",
   "essays": [
     {
       "id": "value-beyond-attention",
       "stage": "revision",
       "zh": {
         "title": "AI替人干活以后，软件靠什么赚钱？",
-        "question": "当AI减少了用户操作和登录账号，软件创造的价值怎样变成收入，又有多少收益能留在供应商手里？",
-        "angle": "从自动化减少旧有座席收入的矛盾出发，比较持续承接工作、固定服务费与结果计费，区分为客户创造价值和供应商留住收益。",
+        "question": "AI减少了用户操作和付费账号，软件创造的价值怎样变成收入，供应商又能留下多少？",
+        "angle": "自动化可能削减软件原有的座席收入。持续承接工作、固定服务费和结果计费，分别怎样让客户受益、让供应商赚钱？",
         "outline": [
-          "从客户因为工作被自动完成而要求减少账号续费说起。",
-          "比较按账号、服务范围、处理量与结果收费各自承诺了什么。",
-          "追问替代选择、验收和稳定交付怎样影响价格、成本与利润。"
+          "工作被自动完成，客户要求减少账号续费。",
+          "按账号、服务范围、处理量和结果收费，卖的分别是什么？",
+          "替代选择、验收与稳定交付，怎样影响价格、成本和利润？"
         ],
-        "missing": "把现有主稿与竞争论证整合，补足客户为何愿意持续委托的机制；检验固定服务费、难归因的收益与易于换商的反例，不预设结果计费是唯一出路。"
+        "missing": "客户为何持续委托，而不换一家供应商？用固定服务费、难以归因的收益和容易换商的场景检验现有论证。"
       },
       "en": {
         "title": "When AI does the work, how does software make money?",
-        "question": "When AI reduces manual work and paid accounts, how does the value software creates become revenue, and how much can its supplier retain?",
-        "angle": "Begin with automation eroding existing seat revenue. Compare ongoing delegated work, fixed service fees, and outcome pricing, separating customer value from supplier returns.",
+        "question": "When AI reduces manual work and paid accounts, how does software turn customer value into revenue, and how much can the supplier keep?",
+        "angle": "Automation may erode software’s existing seat revenue. How do ongoing delegated work, fixed fees, and outcome pricing benefit customers and make money for suppliers?",
         "outline": [
-          "Start with a customer asking to renew fewer accounts because work is now automated.",
-          "Compare the promises made by pricing per seat, service scope, volume, and outcome.",
-          "Examine how alternatives, verification, and reliable delivery affect prices, costs, and profit."
+          "Work is automated, and the customer asks to renew fewer accounts.",
+          "What is being sold when pricing by seat, service scope, volume, or outcome?",
+          "How do alternatives, verification, and reliable delivery affect prices, costs, and profit?"
         ],
-        "missing": "Integrate the existing draft with the competition argument and explain why customers keep delegating. Test fixed fees, hard-to-attribute benefits, and easy switching without treating outcome pricing as the only route."
+        "missing": "Why would customers keep delegating rather than switch suppliers? Test the argument against fixed fees, hard-to-attribute benefits, and easy switching."
       },
       "topic": "ai-business"
     },
@@ -32,26 +32,26 @@
       "id": "learning-with-ai",
       "stage": "research",
       "zh": {
-        "title": "替你完成任务的 AI，也能让你更会做事吗？",
+        "title": "AI 做完了任务，人学会了什么？",
         "question": "一个需要人纠错的系统，怎样反过来帮助人提高判断力？",
-        "angle": "把“这次结果更好”和“下次自己会做”分开，讨论代办、协作与教学各自需要怎样的反馈。",
+        "angle": "这次结果更好，下次自己会做，是两种收获。代办、协作与教学需要怎样不同的反馈？",
         "outline": [
-          "从人修改一条 AI 建议的场景开始：双方各自知道什么？",
-          "比较直接给答案、解释理由和让人练习三种帮助。",
-          "讨论学习负担与日常减负的冲突，以及不想学习、只想完成任务的合理需求。"
+          "人纠正了一条AI建议：双方各自知道什么？",
+          "直接给答案、解释理由和让人练习，分别帮助了什么？",
+          "学习需要投入，日常工作却常想减负：只想完成任务的人需要什么？"
         ],
-        "missing": "同一类任务的前后对照，以及离开工具后的表现；不能仅凭当次产出更好就宣称能力提高。"
+        "missing": "同类任务使用AI前后的表现，以及离开工具后能否独立完成。"
       },
       "en": {
-        "title": "Can AI do the work and help us get better at it?",
+        "title": "When AI finishes the job, what does the person learn?",
         "question": "How can a system that needs human correction help people improve their judgment?",
-        "angle": "Separate a better result today from being able to do the task next time. Delegation, collaboration, and teaching need different feedback.",
+        "angle": "A better result today and being able to do the task next time are different gains. What feedback do delegation, collaboration, and teaching each need?",
         "outline": [
-          "Start with someone correcting an AI recommendation: what does each side know?",
-          "Compare receiving an answer, an explanation, and an opportunity to practise.",
-          "Examine the tension between learning and reducing effort, including the legitimate wish to simply finish a task."
+          "Someone corrects an AI recommendation: what does each side know?",
+          "What does an answer, an explanation, or practice help someone achieve?",
+          "Learning takes effort, while daily work often calls for relief. What does someone who just wants the task done need?"
         ],
-        "missing": "Before-and-after comparisons on similar tasks, including performance without the tool. A better assisted result is not enough to establish learning."
+        "missing": "Performance on similar tasks before and after using AI, including whether the person can work independently afterward."
       },
       "topic": "ai-collaboration"
     },
@@ -59,26 +59,26 @@
       "id": "trust-and-explanation",
       "stage": "research",
       "zh": {
-        "title": "解释越多，为什么未必越让人放心？",
+        "title": "这段解释，能帮用户发现错误吗？",
         "question": "为了让用户信任一个系统，我们是否反而让他承担了理解系统的工作？",
-        "angle": "从一条需要人批准的建议入手，区分解释原理、展示证据和提供纠错机会。",
+        "angle": "一条建议等待批准时，用户缺的是原理解释、关键证据，还是发现错误后改正的机会？",
         "outline": [
-          "描述一次授权前的犹豫：用户到底缺少哪种信息？",
-          "比较冗长解释、关键依据和可撤回操作对判断的不同帮助。",
-          "把反例放进来：低风险任务可以简化，高风险决定可能必须展示更多信息。"
+          "授权前的犹豫，究竟来自哪条缺失的信息？",
+          "冗长解释、关键依据和可撤回操作，分别怎样帮助判断？",
+          "低风险任务可以简化，高风险决定又需要多了解什么？"
         ],
-        "missing": "具体界面的对照与使用反馈；区分让人觉得可信和确实值得信任。"
+        "missing": "具体界面与使用反馈：哪些信息让人放心，哪些信息确实帮助人识别错误？"
       },
       "en": {
-        "title": "Why doesn’t more explanation always create more trust?",
+        "title": "Does this explanation help the user catch a mistake?",
         "question": "Do attempts to build trust sometimes leave users doing the work of understanding the system?",
-        "angle": "Begin with a recommendation awaiting approval. Distinguish explaining a mechanism, showing evidence, and allowing correction.",
+        "angle": "When a recommendation awaits approval, does the user need an explanation, key evidence, or a way to correct a mistake?",
         "outline": [
-          "Describe a moment of hesitation before authorization: what information is missing?",
-          "Compare lengthy explanation, relevant evidence, and reversible actions.",
-          "Consider the boundary: low-risk tasks may benefit from simplicity, while consequential decisions may require more information."
+          "What missing information causes hesitation before approval?",
+          "How do lengthy explanations, relevant evidence, and reversible actions each help judgment?",
+          "Low-risk tasks may call for simplicity. What more does a consequential decision require?"
         ],
-        "missing": "Concrete interface comparisons and user feedback, distinguishing perceived trustworthiness from justified trust."
+        "missing": "Concrete interfaces and user feedback: which information reassures people, and which helps them detect errors?"
       },
       "topic": "ai-collaboration"
     },
@@ -88,24 +88,24 @@
       "zh": {
         "title": "一句话没有说完的意思，谁来补上？",
         "question": "当别人准确理解了一个含糊的请求，他是在恢复原意，还是参与形成这个想法？",
-        "angle": "已有完整草稿。继续追问语言怎样压缩背景，以及对话如何把未表达的目标、候选方案和成功标准连接起来；区分恢复原意与共同形成目标这两种能力。",
+        "angle": "语言省略了背景，对话又让人看见原先没想清楚的要求。理解已有意图和帮助形成目标，分别发生在什么时候？",
         "outline": [
-          "从同一句含糊请求得到不同方案、目标随对话改变的例子进入。",
-          "分析背景如何被压缩、候选方案怎样帮助人发现此前未想清楚的要求。",
-          "用已明确委托和知情拒绝建议的反例，检验解释何时有帮助、澄清何时应停止。"
+          "同一句含糊请求得到不同方案，目标也随对话改变。",
+          "背景怎样被省略，候选方案又怎样让要求变得清楚？",
+          "委托已经明确，或用户知情拒绝建议时，澄清应该在哪里停下？"
         ],
-        "missing": "补足从语言压缩到目标形成的正面机制及相应研究；分别评价理解与提议的贡献，不能把后来采用的方案倒写成最初意图，也不把用户沿用术语当作认可框架。"
+        "missing": "语言压缩与目标形成的具体机制和研究；辨认哪些意图原先就有，哪些是后来提出并被接受的。用户沿用术语，也可能仍不接受背后的框架。"
       },
       "en": {
         "title": "Who fills in what a sentence leaves unsaid?",
         "question": "When someone understands a vague request, are they recovering an intention or helping form it?",
-        "angle": "A complete draft exists. Explore how language compresses context and how dialogue connects unstated goals, candidate solutions, and criteria for success. Distinguish recovering an intention from helping form a goal.",
+        "angle": "Language leaves context unstated, while dialogue can reveal requirements that were not yet clear. When are we understanding an existing intention, and when are we helping form a goal?",
         "outline": [
-          "Begin with a vague request producing different proposals and a goal changing through dialogue.",
-          "Examine compressed context and how proposed solutions reveal requirements that were not yet clear.",
-          "Test the limits with explicit delegation and informed rejection of advice: when does interpretation help, and when should clarification stop?"
+          "One vague request produces different proposals, and the goal changes through dialogue.",
+          "How is context left out, and how do proposed solutions clarify requirements?",
+          "When delegation is already explicit, or advice has been knowingly rejected, where should clarification stop?"
         ],
-        "missing": "Develop a positive mechanism linking linguistic compression to goal formation, with relevant research. Evaluate understanding and proposing separately: later adoption does not prove an original intention, and reusing a term does not establish endorsement of a framework."
+        "missing": "Mechanisms and research linking linguistic compression to goal formation. Identify intentions that existed beforehand and proposals accepted later. A user may reuse a term while rejecting its underlying framework."
       },
       "topic": "ai-collaboration"
     },
@@ -117,22 +117,22 @@
         "question": "记录工具减少了遗忘，也可能留下更多没有处理的文字。什么才算一次思考真正被保留下来？",
         "angle": "从口述与笔记的日常体验出发，追踪一个念头从出现、记下到重新使用的过程。",
         "outline": [
-          "区分没说出的念头、已经记下的文字和能够重新使用的判断。",
-          "比较记录数量、回看成本和实际复用，寻找记录与整理之间的断点。",
-          "讨论遗忘与暂不整理的作用，给“全部记下来”寻找反例。"
+          "没说出的念头、记下的文字和可复用的判断，差在哪一步？",
+          "记录数量增加后，回看成本和实际复用怎样变化？",
+          "遗忘与暂不整理，什么时候反而有用？"
         ],
-        "missing": "一组记录后来被使用或放弃的具体例子；不能把口述时长等同于思考的数量和质量。"
+        "missing": "同一批记录后来被使用或放弃的例子，以及回看所花的时间。"
       },
       "en": {
         "title": "Does recording every thought help us think more clearly?",
         "question": "Recording tools reduce forgetting but can leave more unprocessed text. When has a thought actually been preserved?",
         "angle": "Follow an idea from appearing to being spoken, recorded, and used again.",
         "outline": [
-          "Distinguish an unspoken thought, a written record, and a judgment that can be reused.",
-          "Compare recording volume, review effort, and actual reuse.",
-          "Consider the role of forgetting and leaving things unfinished, testing the wish to record everything."
+          "What separates an unspoken thought, a written record, and a reusable judgment?",
+          "As records accumulate, how do review effort and actual reuse change?",
+          "When are forgetting and leaving things unprocessed useful?"
         ],
-        "missing": "Specific records that were later used or abandoned. Speaking time must not stand in for the quantity or quality of thought."
+        "missing": "Examples from the same set of records that were later used or abandoned, and the time spent reviewing them."
       },
       "topic": "ai-collaboration"
     },
@@ -140,26 +140,26 @@
       "id": "measuring-learning",
       "stage": "research",
       "zh": {
-        "title": "知道更多，为什么未必更会做？",
+        "title": "能讲清一个方法，换个任务还会用吗？",
         "question": "学完一套知识以后，我们怎样判断自己增长了能力，而不只是更熟悉讲法？",
         "angle": "选择一种具体任务，比较能解释、能完成、能迁移到新情境这几个不同结果。",
         "outline": [
-          "从“听懂了，但换一道题就不会”的经历进入。",
-          "拆开练习、测验与反馈分别在验证什么。",
-          "讨论分数提高却无法迁移、测验本身改变学习方向等反例。"
+          "听懂了，换一道题却不会：缺的是哪种能力？",
+          "练习、测验与反馈，分别验证了什么？",
+          "分数提高却无法迁移，测验又怎样改变了学习方向？"
         ],
-        "missing": "一个可持续跟踪的学习任务和相关研究；人的成长不能直接套用模型评测的分数。"
+        "missing": "一个能持续跟踪的学习任务，比较解释、完成和迁移的表现，并查找相关研究。"
       },
       "en": {
-        "title": "Why doesn’t knowing more always mean being more capable?",
+        "title": "Can you use a method on a new task after explaining it?",
         "question": "After learning something, how do we distinguish greater ability from familiarity with its explanation?",
         "angle": "Use one concrete task to compare explaining, performing, and transferring a skill to a new situation.",
         "outline": [
-          "Begin with understanding a lesson but struggling with a different problem.",
-          "Separate what practice, testing, and feedback each establish.",
-          "Consider higher scores without transfer, and tests that reshape what people learn."
+          "A lesson makes sense, but a different problem remains difficult. Which ability is missing?",
+          "What do practice, testing, and feedback each establish?",
+          "Scores rise without transfer. How has the test changed what gets learned?"
         ],
-        "missing": "A learning task that can be followed over time and relevant research. Human development cannot simply inherit model benchmark scores."
+        "missing": "One learning task followed over time, comparing explanation, performance, and transfer, alongside relevant research."
       },
       "topic": "ai-collaboration"
     },
@@ -171,22 +171,22 @@
         "question": "一份足够详细的说明，能否让不熟悉背景的人或模型完成同一件事？",
         "angle": "从任务交接切入，区分已经作出的决定、必须保留的背景和执行时才会出现的新情况。",
         "outline": [
-          "让不同执行者接手同一份说明，找出结果分叉的位置。",
-          "分析哪些判断能提前写清，哪些需要现场经验与反馈。",
-          "讨论规则过细的代价：形式合规、僵化执行，以及无法预见的情况。"
+          "不同执行者接手同一份说明，结果从哪里开始分叉？",
+          "哪些判断可以提前写清，哪些依赖现场经验与反馈？",
+          "规则过细时，形式合规和僵化执行怎样妨碍完成任务？"
         ],
-        "missing": "可复现的交接对照与失败例子；不预设一份完美文档能够消除所有执行判断。"
+        "missing": "同一任务的交接对照，尤其是说明已经足够详细、执行仍需临场判断的失败案例。"
       },
       "en": {
         "title": "Can a process carry the judgment needed to do the work?",
         "question": "Can sufficiently detailed instructions let someone unfamiliar with the context complete the same task?",
         "angle": "Start with a handoff. Separate settled decisions, essential background, and situations that emerge only during execution.",
         "outline": [
-          "Give the same instructions to different executors and identify where results diverge.",
-          "Ask which judgments can be specified and which need experience or feedback.",
-          "Examine the costs of excessive rules: formal compliance, rigidity, and unforeseen situations."
+          "Different executors receive the same instructions. Where do their results diverge?",
+          "Which judgments can be specified in advance, and which depend on experience or feedback?",
+          "When do excessive rules make formal compliance and rigid execution obstruct the task?"
         ],
-        "missing": "Reproducible handoff comparisons and failures, without assuming a perfect document can remove every need for judgment."
+        "missing": "Comparisons of handoffs for the same task, especially failures where detailed instructions still leave a need for judgment during execution."
       },
       "topic": "ai-collaboration"
     },
@@ -196,24 +196,24 @@
       "zh": {
         "title": "接入同一个模型，应用的价值还差在哪里？",
         "question": "如果核心能力来自同一个模型，用户为什么仍可能需要不同的应用？",
-        "angle": "把模型能力、任务完成与持续服务分开，讨论应用创造的价值与它能保留的商业价值是否一致。",
+        "angle": "同一模型进入不同工作流程，完成任务和持续服务的能力可能不同。这些差异创造的价值，有多少能留在应用供应商手里？",
         "outline": [
-          "从同一模型在两个工作场景中得到不同结果说起。",
-          "观察上下文、工具权限、验收与后续维护各自贡献了什么。",
-          "考虑反例：模型升级会吞掉哪些差异，复杂封装又何时只是增加成本。"
+          "同一模型在两个工作场景里，为什么交出不同结果？",
+          "上下文、工具权限、验收和后续维护，分别贡献了什么？",
+          "模型升级会吞掉哪些差异，复杂封装又何时只增加成本？"
         ],
-        "missing": "公开产品的实际任务对照与成本边界；不把功能清单直接当成不可替代的优势。"
+        "missing": "公开产品完成同一任务的表现与成本对照，以及用户能否轻易换用其他产品。"
       },
       "en": {
         "title": "With the same model underneath, where does an app’s value come from?",
         "question": "If core capabilities come from the same model, why might people still need different applications?",
-        "angle": "Separate model capability, completed work, and ongoing service. Ask whether creating value and retaining commercial value are the same thing.",
+        "angle": "The same model can differ in its ability to complete work and sustain a service across workflows. How much of the value created by these differences can an app supplier retain?",
         "outline": [
-          "Begin with the same model producing different outcomes in two working contexts.",
-          "Examine the contribution of context, tool permissions, verification, and maintenance.",
-          "Consider which differences disappear with model upgrades, and when extra layers only add cost."
+          "Why does the same model produce different results in two working contexts?",
+          "What do context, tool permissions, verification, and maintenance each contribute?",
+          "Which differences disappear with model upgrades, and when do extra layers only add cost?"
         ],
-        "missing": "Real task comparisons between public products and their cost boundaries. A feature list alone does not establish a lasting advantage."
+        "missing": "Public products compared on the same task and its costs, including how easily users can switch."
       },
       "topic": "ai-business"
     },
@@ -225,22 +225,22 @@
         "question": "移动、拾取、战斗都还在，为什么某个小改动就可能改变整个游戏的体验？",
         "angle": "选一款游戏和一条具体规则，观察它与风险、资源、结算之间的关系。",
         "outline": [
-          "描述规则存在时，玩家需要作出的一个具体选择。",
-          "设想或试验移除规则后，哪些后续选择随之改变。",
-          "比较机制关系与简单功能清单，并讨论其他规则能否提供相近体验。"
+          "这条规则存在时，玩家面临什么选择？",
+          "移除它，哪些后续选择随之改变？",
+          "另一条规则能否产生相近体验？机制之间的关系又贡献了什么？"
         ],
-        "missing": "固定游戏版本的实玩记录或可靠演示；需要控制其他变量，避免仅凭机制描述代替玩家体验。"
+        "missing": "同一游戏版本的实玩记录或可靠演示，比较只改动这条规则时的体验。"
       },
       "en": {
         "title": "Why can removing one rule change the feel of a whole game?",
         "question": "Movement, collecting, and combat may remain. Why can a small change still transform the experience?",
         "angle": "Choose one game and one rule, then trace its relationship with risk, resources, and how results are settled.",
         "outline": [
-          "Describe a concrete player choice with the rule in place.",
-          "Imagine or test its removal and follow the changes to later choices.",
-          "Compare interacting mechanics with feature lists, and ask whether another rule could produce a similar experience."
+          "What choice does the player face with this rule in place?",
+          "Which later choices change when it is removed?",
+          "Could another rule produce a similar experience, and what do the relationships between mechanics contribute?"
         ],
-        "missing": "Play observations or reliable demonstrations for a fixed version, controlling other changes rather than treating a description as lived play."
+        "missing": "Play observations or reliable demonstrations for the same game version, comparing the experience when only this rule changes."
       },
       "topic": "rules-and-reality"
     },
@@ -250,24 +250,24 @@
       "zh": {
         "title": "一句暴论，怎样才经得起展开？",
         "question": "一个尖锐的结论，如果展开解释后只剩情绪，还能算说中了问题吗？",
-        "angle": "从一条具体产品评论出发，把判断、论据与修辞拆开，看看锋芒怎样保留，边界又怎样说明。",
+        "angle": "一条具体产品评论，怎样从情绪变成有依据的尖锐判断？",
         "outline": [
-          "比较同一对象的情绪表达、普通评价与有依据的尖锐判断。",
-          "补回短句省略的因果链、证据与适用范围。",
-          "让最强反例进入文章：结论该修改、收窄，还是仍然成立？"
+          "同一对象的情绪表达、普通评价和尖锐判断，分别说中了什么？",
+          "短句省掉了哪些因果、证据和适用条件？",
+          "最强反例出现后，结论需要修改、收窄，还是仍然成立？"
         ],
-        "missing": "可公开引用的具体评论及其证据；需要分析一个真实对象，避免写成抽象的写作口号。"
+        "missing": "一条可公开引用的产品评论、对应事实和最强反例。"
       },
       "en": {
         "title": "What makes a hot take hold up when you unpack it?",
         "question": "If a sharp claim leaves only emotion when explained, has it really identified a problem?",
-        "angle": "Start with a specific product critique and separate judgment, evidence, and rhetoric, preserving force while stating its limits.",
+        "angle": "How does a specific product critique move from an emotional reaction to a sharp, grounded judgment?",
         "outline": [
-          "Compare an emotional response, a routine review, and a grounded sharp judgment about the same object.",
-          "Restore the reasoning, evidence, and scope omitted by the short statement.",
-          "Introduce the strongest counterexample and decide whether the conclusion must change, narrow, or still holds."
+          "What does an emotional response, a routine review, or a sharp judgment capture about the same object?",
+          "Which reasoning, evidence, and conditions does the short claim leave out?",
+          "Does the strongest counterexample change the conclusion, narrow it, or leave it standing?"
         ],
-        "missing": "Specific comments that can be quoted publicly and the evidence behind them. The essay needs a real object, not general slogans about writing."
+        "missing": "A product critique that can be quoted publicly, the relevant facts, and its strongest counterexample."
       },
       "topic": "expression-and-practice"
     },
@@ -278,24 +278,24 @@
       "zh": {
         "title": "当所有人都学会了攻略",
         "question": "当参与者都在合理地优化成绩，为什么规则仍可能需要改变？",
-        "angle": "沿着考试、Agent与游戏，区分正常学习、有效策略和利用评分漏洞。已有草稿，继续研究参与者的合理选择怎样改变整个环境。",
+        "angle": "考试、Agent和游戏里，正常学习、有效策略与评分漏洞怎样分开？个人都在合理争胜，整个环境仍可能需要改变。",
         "outline": [
-          "从一场胜利有效、版本却可能值得调整的比赛说起。",
-          "比较考试分数的外推、Agent验收的独立性与游戏策略对环境的影响。",
-          "同时追问修改规则与维持旧制的代价，以及参与者和维护者各自承担什么。"
+          "一场胜利有效，版本却可能值得调整。",
+          "考试分数能外推多远，Agent验收怎样保持独立，强势打法又怎样改变游戏环境？",
+          "改规则和维持旧制各有什么代价？参与者与维护者分别为哪些结果负责？"
         ],
-        "missing": "整合现有反例，明确何时应修评分器、增加任务或调整规则；不能把合法策略一概叫作奖励黑客，也不能用改版成本替失效评价辩护。"
+        "missing": "用现有反例分清修复评分器、增加任务和调整规则的不同理由，以及何时应保留稳定。"
       },
       "en": {
         "title": "When everyone learns the winning strategy",
         "question": "Why might rules need to change even when participants are reasonably optimizing their performance?",
-        "angle": "Use exams, agents, and games to distinguish learning, valid strategies, and exploiting a scoring loophole. An existing draft asks how reasonable individual choices reshape the environment.",
+        "angle": "How do learning, valid strategies, and scoring loopholes differ across exams, agents, and games? An environment may need to change even when each participant has good reason to compete as they do.",
         "outline": [
-          "Begin with a victory that counts under rules that may still need revision.",
-          "Compare what exam scores establish, independent verification for agents, and the effects of game strategies on an environment.",
-          "Examine the costs of both changing and retaining rules, and the different responsibilities of participants and maintainers."
+          "A victory counts, yet the game’s balance may need revision.",
+          "How far do exam scores generalize, how can agent evaluation stay independent, and how do dominant strategies reshape a game?",
+          "What are the costs of changing or retaining rules, and which results are participants and maintainers responsible for?"
         ],
-        "missing": "Integrate counterexamples and distinguish repairing a scorer, adding tasks, and changing rules. Valid strategies are not all reward hacking, and transition costs do not justify invalid evaluation."
+        "missing": "Use existing counterexamples to distinguish reasons for repairing a scorer, adding a task, and changing rules, including when stability is worth preserving."
       }
     },
     {
@@ -305,24 +305,24 @@
       "zh": {
         "title": "当商品在生产之前就有了买主",
         "question": "AI若能先理解需求再组织生产，怎样把一个人的“想要”变成双方能够兑现的订单？",
-        "angle": "已有草稿，从一件衬衫中的明确要求、行为线索与体验中发现的偏好出发，探索需求发现和按需生产可能成立的条件。",
+        "angle": "一件衬衫里，交期已明确，颜色只能从行为猜，舒适感要试穿才知道。这些不同的需要，怎样成为生产依据？",
         "outline": [
-          "沿着选款、报价、凑单与开工，观察需求怎样变成承诺。",
-          "用最低批量、交期和支付上限检验：理解完全正确，交易为何仍可能不成立？",
-          "比较Agent作为新中间商的成本、选择权与责任，追问取消后商品和损失由谁承担。"
+          "选款、报价、凑单与开工之间，需求怎样变成承诺？",
+          "需求理解完全正确，最低批量、交期和支付上限为何仍可能让交易无法成立？",
+          "Agent作为新中间商，取得什么选择权、收取什么费用？取消后，商品与损失由谁承担？"
         ],
-        "missing": "选一种具体制造结构提出可证伪的可行方案，与普通购买比较完整成本；区分开工时有订单、完工时有买主和消费者满意，不把假设当作经营效果。"
+        "missing": "一种具体制造结构的可行方案及完整成本对照；分别追踪开工订单、完工买主与使用满意度，检验设想能否成立。"
       },
       "en": {
         "title": "When goods have buyers before production",
         "question": "If AI understands demand before organizing production, how can a person’s wish become an order both sides can fulfill?",
-        "angle": "An existing draft follows explicit requirements, behavioral clues, and preferences discovered through experience in buying a shirt. Explore when demand discovery and production to order can work.",
+        "angle": "For a shirt, the deadline is explicit, color preferences are inferred from behavior, and comfort needs trying it on. How can these different needs become a basis for production?",
         "outline": [
-          "Follow selection, pricing, pooled orders, and production to see how wishes become commitments.",
-          "Test minimum batches, lead times, and payment limits: why can a transaction fail even when demand is understood perfectly?",
-          "Compare the costs, control, and responsibilities of an agent as a new intermediary, including goods and losses after cancellation."
+          "How does demand become a commitment through selection, pricing, pooled orders, and production?",
+          "Why can minimum batches, lead times, and payment limits prevent a transaction even when demand is understood perfectly?",
+          "What choices and fees belong to an agent acting as a new intermediary, and who bears the goods and losses after cancellation?"
         ],
-        "missing": "Propose a falsifiable mechanism for one manufacturing structure and compare its full costs with ordinary purchasing. Orders at production, final buyers, and satisfaction are distinct; hypothetical transactions do not establish business results."
+        "missing": "A workable proposal for one manufacturing structure and a comparison of full costs. Track orders at the start of production, buyers at completion, and satisfaction in use to test the proposal."
       }
     },
     {
@@ -332,24 +332,24 @@
       "zh": {
         "title": "当地图开始生产领土",
         "question": "我们为什么必须压缩现实，而当语言和模型参与行动时，它们又怎样改变自己试图描述的世界？",
-        "angle": "已有草稿。由地图的取舍进入压缩、语言与智能：有限表征如何支持理解和行动，又如何通过分类、资源分配与反馈参与塑造现实。",
+        "angle": "地图有所取舍，语言和模型也用有限表征帮助人理解、行动。当这些表征接入分类、资源分配和反馈，它们怎样参与塑造现实？",
         "outline": [
-          "从一张与领土等大的地图为何无用说起，追问有效压缩保留了什么。",
-          "比较语言中的背景省略、模型表征与社会分类，说明这些联系成立的层次和边界。",
-          "沿着分类到行动、机会与新证据的回路，区分行为适应和观测选择，再寻找能够纠错的反例。"
+          "与领土等大的地图为何无用？有效压缩保留了什么？",
+          "语言省略背景、模型形成表征、制度划分类别：这些联系在哪里成立？",
+          "分类影响行动和机会，新的证据再进入系统。哪些变化来自人的适应，哪些来自只看见部分结果？"
         ],
-        "missing": "补足压缩为何有助于理解和智能的正面机制；区分形式化压缩与社会类比，检验没有策略适应时的选择性反馈，并保留探索和修正表征所需的成本。"
+        "missing": "压缩如何帮助理解与智能的具体机制；形式化压缩与社会类比的区别；没有策略适应也会发生的选择性反馈，以及探索和修正表征的成本。"
       },
       "en": {
         "title": "When maps begin producing territory",
         "question": "Why must we compress reality, and how do language and models change the world they try to describe when they guide action?",
-        "angle": "An existing draft moves from choices in maps to compression, language, and intelligence: how finite representations support understanding and action, then reshape reality through categories, allocation, and feedback.",
+        "angle": "Maps make choices, while language and models use finite representations to support understanding and action. How do these representations shape reality through categories, resource allocation, and feedback?",
         "outline": [
-          "Ask why a map as large as its territory is unhelpful, and what useful compression preserves.",
-          "Compare omitted linguistic context, model representations, and social categories, identifying the level and limits of each connection.",
-          "Trace categories through action, opportunity, and new evidence. Distinguish behavioral adaptation from selective observation and seek counterexamples that permit correction."
+          "Why is a map as large as its territory unhelpful? What does useful compression preserve?",
+          "Language omits context, models form representations, and institutions create categories. Where do these connections hold?",
+          "Categories affect action and opportunity, and new evidence returns to the system. Which changes come from adaptation, and which from observing only some results?"
         ],
-        "missing": "Develop a positive account of how compression supports understanding and intelligence. Separate formal compression from social analogy, test selective feedback without strategic adaptation, and account for the costs of exploration and revising representations."
+        "missing": "Concrete mechanisms by which compression supports understanding and intelligence; the distinction between formal compression and social analogy; selective feedback without strategic adaptation; and the costs of exploration and revising representations."
       }
     }
   ],
@@ -358,11 +358,11 @@
       "id": "technology-and-organizations",
       "zh": {
         "title": "技术变化之后，组织为什么未必跟着变？",
-        "question": "想找到一个具体的协作或交接案例，分清技术限制、组织惯性与现实成本。现在还缺一条足够清楚的故事线。"
+        "question": "一项技术已经能做，协作与交接为什么还沿用旧办法？哪些阻力来自技术，哪些来自组织习惯和改变的成本？"
       },
       "en": {
         "title": "Why don’t organizations always change with their technology?",
-        "question": "Looking for a concrete collaboration or handoff case that separates technical limits, organizational habits, and practical costs. A clear story is still missing."
+        "question": "When the technology can already do the work, why do collaboration and handoffs stay the same? Which obstacles come from technical limits, organizational habits, or the cost of change?"
       },
       "topic": "ai-collaboration"
     },
@@ -370,11 +370,11 @@
       "id": "a-personal-voice",
       "zh": {
         "title": "一个个人博客，需要先确定自己是谁吗？",
-        "question": "想比较自由表达与固定定位各自带来的东西，先找几次真实的选题取舍，而不是提前给自己贴标签。"
+        "question": "自由表达和固定定位，分别让哪些题目得以写下，又让哪些题目被放弃？几次真实的选题取舍，能否说明一个博客需要怎样的作者身份？"
       },
       "en": {
         "title": "Does a personal blog need a settled identity first?",
-        "question": "Exploring what free expression and a fixed focus each offer, starting with real choices about what to write rather than assigning an identity in advance."
+        "question": "Which subjects do free expression and a fixed focus each make room for or leave out? What can real choices about what to write reveal about the identity a blog needs?"
       },
       "topic": "expression-and-practice"
     },
@@ -382,11 +382,11 @@
       "id": "humor-and-contrast",
       "zh": {
         "title": "笑点为什么有时不能解释得太明白？",
-        "question": "想找同一场景的不同写法，比较反差、角色和揭示时机。目前只有创作要求，还缺成品对照。"
+        "question": "同一场景换一种写法，反差、角色和揭示时机怎样改变笑点？把意思解释清楚，什么时候反而破坏了它？"
       },
       "en": {
         "title": "Why can explaining a joke weaken it?",
-        "question": "Looking for different versions of one scene to compare contrast, characters, and timing. There are creative questions, but no finished comparison yet."
+        "question": "How do contrast, character, and timing change the humor when a scene is rewritten? When does making the meaning explicit spoil the joke?"
       },
       "topic": "expression-and-practice"
     },
@@ -394,11 +394,11 @@
       "id": "images-of-the-unknown",
       "zh": {
         "title": "一个人面对巨大未知，画面为什么会吸引我？",
-        "question": "火炬与庞然大物只是一个起点。还想找更多图像，分辨吸引力来自尺度、光线、叙事，还是个人联想。"
+        "question": "一个人举着火炬面对庞然大物，吸引我的究竟是尺度、光线、故事，还是个人联想？换掉其中一个元素，感受会怎样改变？"
       },
       "en": {
         "title": "What draws me to an individual facing something vast and unknown?",
-        "question": "A torch and an enormous presence are a starting point. More images may help distinguish the appeal of scale, light, narrative, and personal associations."
+        "question": "When a person holds a torch before an enormous presence, am I drawn to the scale, light, story, or personal associations? How would changing one element change the feeling?"
       },
       "topic": "expression-and-practice"
     },
@@ -406,11 +406,11 @@
       "id": "everyday-design",
       "zh": {
         "title": "省心、好用和有一点自己的风格，能同时成立吗？",
-        "question": "从衣物和日常工具的选择往下看，需要补上实际使用后的取舍，才能判断“少一点”究竟省掉了什么。"
+        "question": "衣物和日常工具少一点，省掉的是维护负担，还是有用的选择？实际用过以后，哪些风格值得为它多费一点心？"
       },
       "en": {
         "title": "Can everyday things be easy, useful, and a little distinctive?",
-        "question": "Following choices in clothing and everyday tools, with actual experience still needed to establish what is gained or lost by having less."
+        "question": "With fewer clothes and everyday tools, do we lose upkeep or useful choices? After living with them, which distinctive qualities are worth extra effort?"
       },
       "topic": "expression-and-practice"
     }
@@ -418,23 +418,23 @@
   "topics": [
     {
       "id": "ai-collaboration",
-      "zh": "AI与人的协作",
-      "en": "AI and human collaboration"
+      "zh": "工具、学习与协作",
+      "en": "Tools, learning and collaboration"
     },
     {
       "id": "ai-business",
-      "zh": "AI商业与产业",
-      "en": "AI business and industry"
+      "zh": "软件与生意",
+      "en": "Software and business"
     },
     {
       "id": "rules-and-reality",
-      "zh": "规则与现实",
-      "en": "Rules and reality"
+      "zh": "规则与模型",
+      "en": "Rules and models"
     },
     {
       "id": "expression-and-practice",
-      "zh": "表达与个人实践",
-      "en": "Expression and personal practice"
+      "zh": "写作与日常",
+      "en": "Writing and everyday life"
     }
   ]
 }

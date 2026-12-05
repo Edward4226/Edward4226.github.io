@@ -6,8 +6,8 @@ const zh = getLang(Astro.url) === "zh"
   <span>{zh ? "外观" : "Theme"}</span>
   <select id="reading-theme" aria-label={zh ? "阅读外观" : "Reading appearance"}>
     <option value="dark" selected>{zh ? "深色" : "Dark"}</option>
+    <option value="gray">{zh ? "灰色" : "Gray"}</option>
     <option value="paper">{zh ? "纸张" : "Paper"}</option>
-    <option value="light">{zh ? "浅色" : "Light"}</option>
   </select>
 </label>
 <style>

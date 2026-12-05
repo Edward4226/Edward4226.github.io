@@ -9,7 +9,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
   themes: ["github-light", "github-dark"],
   useDarkModeMediaQuery: false,
   themeCssSelector: (theme) =>
-    theme.name === "github-dark" ? `[data-theme="dark"]` : `:is([data-theme="light"], [data-theme="paper"])`,
+    theme.name === "github-dark" ? `:is([data-theme="dark"], [data-theme="gray"])` : `[data-theme="paper"]`,
   plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
   defaultProps: {
     wrap: true,
@@ -25,7 +25,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
   styleOverrides: {
     codeFontSize: "var(--step--1)",
     codeFontFamily: "var(--font-mono)",
-    codeBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
+    codeBackground: "var(--code-background)",
     borderColor: "var(--border)",
     borderRadius: "0",
     uiFontFamily: "var(--font-sans)",
@@ -41,7 +41,7 @@ export const ecOptions: SatteriExpressiveCodeOptions = {
       editorTabBarBackground: "transparent",
       editorTabBarBorderBottomColor: "transparent",
       frameBoxShadowCssValue: "none",
-      terminalBackground: "color-mix(in oklab, var(--muted) 25%, transparent)",
+      terminalBackground: "var(--code-background)",
       terminalTitlebarBackground: "transparent",
       terminalTitlebarBorderBottomColor: "transparent",
       terminalTitlebarForeground: "var(--muted-foreground)",

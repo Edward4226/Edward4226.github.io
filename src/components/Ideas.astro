@@ -1,55 +1,81 @@
 ---
-import { type Lang, aboutHref, blogHref } from '@/i18n'
+import type { Lang } from '@/i18n'
 import ideas from '@/lib/ideas.json'
 type Props = { lang: Lang }
-const { lang } = Astro.props, zh = lang === 'zh'
+const { lang } = Astro.props
+const zh = lang === 'zh'
+const entries = [...ideas.essays, ...ideas.explorations]
 ---
+
 <div class="ideas-page">
-  <header>
-    <p class="eyebrow">{zh ? '公开的写作笔记' : 'An open writing notebook'}</p>
-    <h1>{zh ? '选题簿' : 'Essay ideas'}</h1>
-    <p class="lead">{zh ? '还没写完，但值得继续想。' : 'Unfinished questions worth staying with.'}</p>
-    <p>{zh ? '这里放着准备展开的长文选题，以及还在寻找切口的问题。标题和判断都会随着材料改变；选题不是已经发表的文章，也没有预定的完成日期。' : 'Questions for future essays, alongside others still looking for a way in. Titles and arguments may change with the evidence. These are not published essays or a release schedule.'}</p>
-    <nav class="section-links" aria-label={zh ? '选题簿分区' : 'Idea sections'}>
-      <a href="#essays">{zh ? `长文候选 · ${ideas.essays.length}` : `Essay candidates · ${ideas.essays.length}`}</a>
-      <a href="#explorations">{zh ? `继续探索 · ${ideas.explorations.length}` : `Still exploring · ${ideas.explorations.length}`}</a>
-      <a href={blogHref(lang)}>{zh ? '阅读已发表文章 →' : 'Read published writing →'}</a>
-    </nav>
-    <nav class="section-links topic-links" aria-label={zh ? '按主题浏览长文候选' : 'Browse essay candidates by topic'}>
+  <header id="essays">
+    <h1 id="essays-title">{zh ? '选题簿' : 'Essay ideas'}</h1>
+    <nav aria-label={zh ? '按主题浏览' : 'Browse by topic'}>
       {ideas.topics.map(topic => <a href={`#essays-${topic.id}`}>{topic[lang]}</a>)}
     </nav>
-    <p class="updated">{zh ? '本次整理' : 'Last curated'} · <time datetime={ideas.updated}>{ideas.updated}</time></p>
   </header>
 
-  <section id="essays" aria-labelledby="essays-title">
-    <div class="section-intro"><h2 id="essays-title">{zh ? '准备展开的长文' : 'Questions for longer essays'}</h2><p>{zh ? '按约 2000—5000 字的篇幅考虑。每题都先留一个具体问题，再列出展开方式和仍需补充的材料。' : 'Conceived as essays of roughly 2,000–5,000 Chinese characters. Each starts with a concrete question, a possible structure, and evidence still needed.'}</p></div>
-    {ideas.topics.map(topic => <div id={`essays-${topic.id}`} class="topic-group" aria-labelledby={`essays-${topic.id}-title`}>
-      <h3 id={`essays-${topic.id}-title`} class="topic-title">{topic[lang]}</h3>
-      {ideas.essays.filter(idea => idea.topic === topic.id).map((idea, index) => {
-      const copy = idea[lang]
-      return <article id={idea.id} class="idea">
-        <p class="eyebrow">{String(index + 1).padStart(2, '0')} · {idea.stage === 'revision' ? (zh ? '已有草稿 · 待修订' : 'Draft exists · Awaiting revision') : (zh ? '选题 · 待补材料' : 'Idea · Evidence needed')}</p>
-        <h4 class="idea-title"><a href={`#${idea.id}`}>{copy.title}</a></h4>
-        <p class="question">{copy.question}</p>
-        <details>
-          <summary>{zh ? '展开写作线索' : 'Explore the writing plan'}</summary>
-          <div class="plan"><p>{copy.angle}</p><h5>{zh ? '打算怎样展开' : 'Possible structure'}</h5><ol>{copy.outline.map(step => <li>{step}</li>)}</ol><h5>{zh ? '还需要什么' : 'What is still needed'}</h5><p>{copy.missing}</p></div>
-        </details>
-      </article>
-      })}
-    </div>)}
-  </section>
+  {ideas.topics.map(topic => <section id={`essays-${topic.id}`} aria-labelledby={`essays-${topic.id}-title`}>
+    <h2 id={`essays-${topic.id}-title`}>{topic[lang]}</h2>
+    {entries.filter(entry => entry.topic === topic.id).map(entry => {
+      const copy = entry[lang]
+      const notes = 'stage' in entry ? entry[lang] : undefined
+      return <details class="idea" id={entry.id}>
+        <summary>{copy.title}</summary>
+        <div class="notes">
+          <p class="question">{copy.question}</p>
+          {notes && <>
+            <p>{notes.angle}</p>
+            <ol>{notes.outline.map(step => <li>{step}</li>)}</ol>
+            <p><strong>{zh ? '还想弄清' : 'Open question'}</strong> {notes.missing}</p>
+          </>}
+          <a class="permalink" href={`#${entry.id}`}>{zh ? '此题链接' : 'Link to this idea'}</a>
+        </div>
+      </details>
+    })}
+  </section>)}
 
   <section id="explorations" aria-labelledby="explorations-title">
-    <div class="section-intro"><p class="eyebrow">{zh ? '探索库' : 'Exploration notebook'}</p><h2 id="explorations-title">{zh ? '继续探索' : 'Still exploring'}</h2><p>{zh ? '这些方向也留着。等找到具体经历、作品或对照案例，再决定写成一篇长文，还是一条短一点的观察。' : 'These directions stay open too. A concrete experience, work, or comparison may eventually make one a longer essay or a shorter observation.'}</p></div>
-    {ideas.topics.filter(topic => ideas.explorations.some(idea => idea.topic === topic.id)).map(topic => <div class="topic-group" aria-labelledby={`explorations-${topic.id}-title`}>
-      <h3 id={`explorations-${topic.id}-title`} class="topic-title">{topic[lang]}</h3>
-      <ul class="explorations">{ideas.explorations.filter(idea => idea.topic === topic.id).map(idea => <li id={idea.id}><h4 class="idea-title"><a href={`#${idea.id}`}>{idea[lang].title}</a></h4><p>{idea[lang].question}</p></li>)}</ul>
-    </div>)}
+    <details class="shortlist">
+      <summary id="explorations-title">{zh ? '只看初步想法' : 'Early ideas'} <small>({ideas.explorations.length})</small></summary>
+      <ul>{ideas.explorations.map(entry => <li><a href={`#${entry.id}`}>{entry[lang].title}</a></li>)}</ul>
+    </details>
   </section>
-
-  <footer><p>{zh ? '如果某个问题让你想起一个反例、一段经历或一篇文章，欢迎带着选题来聊。' : 'If a question brings a counterexample, an experience, or an article to mind, I’d welcome a conversation about it.'}</p><div class="section-links"><a href={ `${aboutHref(lang)}#elsewhere` }>{zh ? '交流与联系 →' : 'Get in touch →'}</a><a href={zh ? '/ideas' : '/zh/ideas'} lang={zh ? 'en' : 'zh'}>{zh ? 'English version →' : '中文版 →'}</a></div></footer>
 </div>
+
+<script>
+  function revealLinkedIdea() {
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target || !target.closest('.ideas-page')) return
+    const details = target instanceof HTMLDetailsElement ? target
+      : target.id === 'explorations' ? target.querySelector('details') : target.closest('details')
+    if (details && !details.open) {
+      details.open = true
+      target.scrollIntoView({ block: 'start' })
+    }
+  }
+  revealLinkedIdea()
+  window.addEventListener('hashchange', revealLinkedIdea)
+</script>
+
 <style>
-  .ideas-page {max-width:760px;}header {padding-bottom:34px;}.eyebrow,.updated,summary,.section-links {font-family:var(--font-sans);font-size:13px;}.eyebrow {color:var(--accent);}h1 {font-size:clamp(34px,5vw,46px);line-height:1.4;margin-block:18px 24px;}p,li {font-size:16px;line-height:1.9;color:var(--muted-foreground);}.lead {font-size:clamp(20px,2.5vw,24px);color:var(--foreground);margin-bottom:18px;}.section-links {display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:24px;}.updated {margin-top:22px;font-size:12px;}section,.topic-group {scroll-margin-top:24px;}.topic-group {margin-bottom:28px;}.topic-title {font-family:var(--font-sans);font-size:18px;line-height:1.7;color:var(--accent);margin-block:20px 14px;}.topic-links {gap:10px 20px;}.topic-links a {padding-block:4px;}h2 {font-size:27px;line-height:1.5;margin-bottom:16px;}.section-intro {border-top:1px solid var(--border);padding-top:32px;padding-bottom:22px;}.idea {border-top:1px solid var(--border);padding-block:26px;scroll-margin-top:24px;}.idea-title {font-size:23px;line-height:1.6;margin-block:12px;}.idea-title a {color:var(--foreground);text-underline-offset:5px;}.question {margin-bottom:18px;}summary {cursor:pointer;color:var(--accent);width:fit-content;padding-block:8px;}.plan {padding-top:14px;}h5 {font-family:var(--font-sans);font-size:14px;color:var(--foreground);margin-block:22px 12px;}ol {padding-left:24px;}li+li {margin-top:8px;}.explorations {list-style:none;padding:0;}.explorations>li {border-top:1px solid var(--border);padding-block:22px;scroll-margin-top:24px;}.explorations .idea-title {font-size:20px;margin-top:0;}footer {border-top:1px solid var(--border);margin-top:20px;padding-top:28px;}@media(max-width:600px) {h2 {font-size:24px;}.idea-title {font-size:21px;}.idea {padding-block:22px;}.section-links {gap:12px 20px;}}
+  .ideas-page { max-width: 46rem; }
+  header, section, details { scroll-margin-block-start: 1.5rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.2; margin-bottom: 1.25rem; }
+  nav { display: flex; gap: .35rem 1.2rem; flex-wrap: wrap; font-family: var(--font-sans); font-size: .9rem; }
+  nav a { padding-block: .4rem; }
+  section { margin-top: 2.25rem; }
+  h2 { margin-bottom: .6rem; font-size: clamp(1.25rem, 3vw, 1.55rem); }
+  .idea { border-top: 1px solid var(--border); }
+  summary { cursor: pointer; padding: .8rem .2rem; line-height: 1.55; }
+  summary::marker { color: var(--accent); font-size: .75em; }
+  .idea summary { font-size: clamp(1rem, 2vw, 1.15rem); }
+  .idea[open] summary { color: var(--accent); }
+  .notes { padding: 0 0 1.25rem 1.15rem; max-width: 60ch; overflow-wrap: anywhere; }
+  .notes p, .notes ol { line-height: 1.8; margin-bottom: .65rem; }
+  .notes ol { list-style: decimal; padding-inline-start: 1.5rem; }
+  .notes strong, .permalink, .shortlist { font: .85rem/1.65 var(--font-sans); }
+  .notes strong { color: var(--accent); }
+  .shortlist { border-top: 1px solid var(--border); }
+  .shortlist li { margin: .4rem 0; }
 </style>

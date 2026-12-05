@@ -59,26 +59,12 @@
       "id": "trust-and-explanation",
       "stage": "research",
       "zh": {
-        "title": "这段解释，能帮用户发现错误吗？",
-        "question": "为了让用户信任一个系统，我们是否反而让他承担了理解系统的工作？",
-        "angle": "一条建议等待批准时，用户缺的是原理解释、关键证据，还是发现错误后改正的机会？",
-        "outline": [
-          "授权前的犹豫，究竟来自哪条缺失的信息？",
-          "冗长解释、关键依据和可撤回操作，分别怎样帮助判断？",
-          "低风险任务可以简化，高风险决定又需要多了解什么？"
-        ],
-        "missing": "具体界面与使用反馈：哪些信息让人放心，哪些信息确实帮助人识别错误？"
+        "title": "解释越多，为什么未必越让人放心？",
+        "question": "一个人打开工具，想把一件事交给 AI。为了让他放心，产品把工作原理摊开来讲。条件也跟着搬到了界面上，多一个选项，多一个要填的框。"
       },
       "en": {
-        "title": "Does this explanation help the user catch a mistake?",
-        "question": "Do attempts to build trust sometimes leave users doing the work of understanding the system?",
-        "angle": "When a recommendation awaits approval, does the user need an explanation, key evidence, or a way to correct a mistake?",
-        "outline": [
-          "What missing information causes hesitation before approval?",
-          "How do lengthy explanations, relevant evidence, and reversible actions each help judgment?",
-          "Low-risk tasks may call for simplicity. What more does a consequential decision require?"
-        ],
-        "missing": "Concrete interfaces and user feedback: which information reassures people, and which helps them detect errors?"
+        "title": "Why doesn’t more explanation always create more trust?",
+        "question": "Someone opens a tool to hand a job over to AI. The interface explains how it works, hoping to put them at ease. Each condition gets a setting of its own. There’s another field to fill in before the work can start."
       },
       "topic": "ai-collaboration"
     },

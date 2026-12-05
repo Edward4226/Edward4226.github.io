@@ -15,13 +15,13 @@
   --color-neutral-950: oklch(14.5% 0 0);
 
   /* Neutral warm paper, without a texture layer. */
-  --paper-bg:       #edece6;
-  --paper-ink:      #34332f;
-  --paper-strong:   #292824;
-  --paper-surface:  #e2e0d8;
-  --paper-muted-fg: #5e5c55;
-  --paper-border:   #bbb9af;
-  --paper-ring:     #746d5e;
+  --paper-bg:       #cecac2;
+  --paper-ink:      #302f2b;
+  --paper-strong:   #26251f;
+  --paper-surface:  #c6c2b8;
+  --paper-muted-fg: #514e47;
+  --paper-border:   #a09a8c;
+  --paper-ring:     #625744;
 
   --background:         #000000;
   --foreground:         #e4e6e8;
@@ -51,6 +51,7 @@
 
 :root[data-theme="paper"] {
   color-scheme: light;
+  scrollbar-color: var(--paper-ring) var(--paper-bg);
   --background: var(--paper-bg);
   --foreground: var(--paper-ink);
   --primary: var(--paper-strong);
@@ -60,8 +61,8 @@
   --destructive: var(--color-red-600);
   --border: var(--paper-border);
   --ring: var(--paper-ring);
-  --accent: oklch(44% 0.12 48);
-  --code-background: #f0efe9;
+  --accent: #713600;
+  --code-background: var(--paper-surface);
 }
 
 *,

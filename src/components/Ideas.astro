@@ -24,11 +24,9 @@ const entries = [...ideas.essays, ...ideas.explorations]
         <summary>{copy.title}</summary>
         <div class="notes">
           <p class="question">{copy.question}</p>
-          {notes && <>
-            <p>{notes.angle}</p>
-            <ol>{notes.outline.map(step => <li>{step}</li>)}</ol>
-            <p><strong>{zh ? '还想弄清' : 'Open question'}</strong> {notes.missing}</p>
-          </>}
+          {notes?.angle && <p>{notes.angle}</p>}
+          {!!notes?.outline?.length && <ol>{notes.outline.map(step => <li>{step}</li>)}</ol>}
+          {notes?.missing && <p><strong>{zh ? '还想弄清' : 'Open question'}</strong> {notes.missing}</p>}
           <a class="permalink" href={`#${entry.id}`}>{zh ? '此题链接' : 'Link to this idea'}</a>
         </div>
       </details>

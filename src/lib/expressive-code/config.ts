@@ -7,6 +7,13 @@ import {
 
 export const ecOptions: SatteriExpressiveCodeOptions = {
   themes: ["github-light", "github-dark"],
+  customizeTheme: (theme) => {
+    if (theme.name === "github-light") {
+      theme.bg = "#c6c2b8"
+      theme.colors["editor.background"] = theme.bg
+      theme.ensureMinSyntaxHighlightingColorContrast(5.5)
+    }
+  },
   useDarkModeMediaQuery: false,
   themeCssSelector: (theme) =>
     theme.name === "github-dark" ? `:is([data-theme="dark"], [data-theme="gray"])` : `[data-theme="paper"]`,

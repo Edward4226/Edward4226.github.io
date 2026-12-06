@@ -50,3 +50,23 @@ test('RSS 里的图片和脚注链接可独立打开，清理交互代码时不�
   assert.match(html, /href="https:\/\/example.com\/zh\/blog\/essay\/#note"/)
   assert.doesNotMatch(html, /javascript:|<script|section-link/)
 })
+
+test('专题不重复推荐作品，文章结尾按可用的相关作品展示', () => {
+  const index = JSON.parse(readFileSync('dist/search.json', 'utf8'))
+  for (const prefix of ['dist/zh', 'dist']) {
+    const topic = readFileSync(`${prefix}/dossiers/education/index.html`, 'utf8')
+    const headings = [...topic.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/g)]
+    const recommendations = headings.filter(match => match[1].includes('/blog/diploma-futures'))
+    assert.equal(recommendations.length, 1, '同一篇文章在专题中只出现一个推荐位置')
+    const article = readFileSync(`${prefix}/blog/diploma-futures/index.html`, 'utf8')
+    const lang = prefix.endsWith('/zh') ? 'zh' : 'en'
+    const current = index.find(post => post.lang === lang && post.url.endsWith('/blog/diploma-futures'))
+    const related = index.filter(post => post.lang === lang && post.url !== current.url && ['essay','note'].includes(post.kind) && (post.topic === current.topic || post.tags.some(tag => current.tags.includes(tag))))
+    if (related.length) assert.match(article, /class="continue-reading"/, '有相关作品时可继续读')
+    else assert.doesNotMatch(article, /class="continue-reading"/, '没有其他相关作品时，文章有自己的结尾')
+    const articleUrl = lang === 'zh' ? '/zh/blog/diploma-futures' : '/blog/diploma-futures'
+    assert.equal([...topic.matchAll(/<a\b[^>]*href="([^"]+)"/g)].filter(match => match[1] === articleUrl).length, 1, '同一推荐只有一个键盘可达入口')
+    assert.match(article, /class="article-tools"/, '读完后仍可分享和引用')
+    assert.match(article, /href="\/(?:zh\/)?subscribe"/, '订阅入口仍可使用')
+  }
+})

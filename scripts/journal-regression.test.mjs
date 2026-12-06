@@ -14,7 +14,7 @@ test('首次访问从纯黑开始，中英文页面都能切回旧暗灰和纸�
   }
 })
 
-test('按年份浏览时，每条公开内容在对应语言归档内有独立的永久链接', () => {
+test('按年份浏览时，公开文章与随想完整归档，项目和选题留在各自页面', () => {
   const index = JSON.parse(readFileSync('dist/search.json', 'utf8'))
   for (const lang of ['zh', 'en']) {
     const folder = lang === 'zh' ? 'dist/zh' : 'dist'
@@ -22,8 +22,11 @@ test('按年份浏览时，每条公开内容在对应语言归档内有独立�
     const html = readFileSync(folder + '/archive/index.html', 'utf8')
     const rows = [...html.matchAll(/<li\b[^>]*data-archive-row[^>]*>([\s\S]*?)<\/li>/g)]
     const urls = rows.map(row => row[1].match(/href="([^"]+)"/)?.[1])
-    const posts = index.filter(post => post.lang === lang)
+    const posts = index.filter(post => post.lang === lang && ['essay','note','signal'].includes(post.kind))
     assert.deepEqual(urls.toSorted(), posts.map(post => post.url).toSorted())
+    for (const entry of index.filter(entry => !['essay','note','signal'].includes(entry.kind))) {
+      assert.ok(!urls.includes(entry.url), '项目、专题和选题不进入年份文章归档')
+    }
     for (const year of new Set(posts.map(post => post.year))) {
       assert.ok(html.includes('id="year-' + year + '"'))
     }

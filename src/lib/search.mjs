@@ -10,7 +10,7 @@ export function searchPosts(posts, filters) {
         (filters.tag && !(post.tags ?? []).some(tag => normalized(tag) === normalized(filters.tag)))) return []
     const fields = [[post.title, 8], [post.description, 4], [(post.tags ?? []).join(' '), 3], [post.text, 1]]
       .map(([text, weight]) => [normalized(text), weight])
-    let score = 0
+    let score = terms.length && fields[0][0] === normalized(filters.q) ? 100 : 0
     for (const term of terms) {
       const match = fields.find(([text]) => text.includes(term))
       if (!match) return []
@@ -69,9 +69,10 @@ export function searchExcerpt(text, query) {
 
 export function readFilters(url, lang, defaultKind = '') {
   const params = url.searchParams
+  const kinds = defaultKind === 'articles' ? ['articles','signal','all'] : ['articles','signal','all','project','topic','idea']
   return {
     q: params.get('q') ?? '',
-    kind: ['essay','note'].includes(params.get('kind')) ? 'articles' : ['articles','signal','all'].includes(params.get('kind')) ? params.get('kind') : defaultKind,
+    kind: ['essay','note'].includes(params.get('kind')) ? 'articles' : kinds.includes(params.get('kind')) ? params.get('kind') : defaultKind,
     year: /^\d{4}$/.test(params.get('year') ?? '') ? params.get('year') : '',
     topic: params.get('topic') ?? '',
     tag: params.get('tag') ?? '',

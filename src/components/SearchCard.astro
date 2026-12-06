@@ -1,0 +1,21 @@
+---
+import { kindLabel } from '@/lib/content-kinds.mjs'
+import type { getSearchEntries } from '@/lib/search-entries'
+type Props = { entry: Awaited<ReturnType<typeof getSearchEntries>>[number]; hidden: boolean }
+const { entry, hidden } = Astro.props
+---
+<li data-url={entry.url} hidden={hidden}>
+  <article>
+    <div class="entry-label">{kindLabel(entry.kind, entry.lang)}</div>
+    <h3><a href={entry.url}>{entry.title}</a></h3>
+    <p class="description">{entry.description}</p>
+    <p class="search-excerpt" hidden></p>
+  </article>
+</li>
+<style>
+  li { list-style:none; padding-block:28px; border-bottom:1px solid var(--border); }
+  .entry-label {font-family:var(--font-sans);font-size:12px;color:var(--muted-foreground);}
+  h3 {font-size:clamp(21px,2.2vw,27px);line-height:1.5;margin:10px 0;}
+  .description {color:var(--muted-foreground);line-height:1.85;font-size:16px;max-width:44em;}
+  .search-excerpt {margin-top:18px;border-left:2px solid var(--accent);padding-left:16px;font-size:14px;line-height:1.8;color:var(--muted-foreground);}
+</style>

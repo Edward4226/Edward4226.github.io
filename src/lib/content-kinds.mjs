@@ -1,5 +1,5 @@
 export function kindLabel(kind, lang = 'zh') {
-  return (lang === 'zh' ? {essay:'文章',note:'文章',signal:'随想'} : {essay:'Article',note:'Article',signal:'Thought'})[kind] ?? kind
+  return (lang === 'zh' ? {essay:'文章',note:'文章',signal:'随想',project:'项目',topic:'专题',idea:'选题'} : {essay:'Article',note:'Article',signal:'Thought',project:'Project',topic:'Topic',idea:'Idea'})[kind] ?? kind
 }
 
 export function inFeed(kind, scope = 'all') {

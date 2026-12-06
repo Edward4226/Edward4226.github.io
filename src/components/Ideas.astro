@@ -42,8 +42,24 @@ const entries = [...ideas.essays, ...ideas.explorations]
 </div>
 
 <script>
+  const ideaDetails = [...document.querySelectorAll<HTMLDetailsElement>('.ideas-page details.idea')]
+  let currentIdea = ''
+  function updateLanguageLinks(id: string) {
+    currentIdea = id
+    document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]').forEach(link => {
+      const target = new URL(link.href)
+      if (!/^\/(?:zh\/)?ideas\/?$/.test(target.pathname)) return
+      target.hash = id
+      link.href = target.href
+    })
+  }
+  ideaDetails.forEach(details => details.addEventListener('toggle', () => {
+    if (details.open) updateLanguageLinks(details.id)
+    else if (currentIdea === details.id) updateLanguageLinks('')
+  }))
   function revealLinkedIdea() {
     const target = document.getElementById(location.hash.slice(1))
+    updateLanguageLinks(ideaDetails.some(details => details === target) ? target!.id : '')
     if (!target || !target.closest('.ideas-page')) return
     const details = target instanceof HTMLDetailsElement ? target
       : target.id === 'explorations' ? target.querySelector('details') : target.closest('details')

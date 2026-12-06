@@ -61,12 +61,10 @@ const related = (await getPosts(lang)).filter(p => p.id !== post.id && p.data.ki
     </footer>
   </article>
   <AuthorNote lang={lang}/>
-  <section class="continue-reading" aria-labelledby="continue-title"><p class="eyebrow">{zh?'读到这里，还可以':'Keep reading'}</p><h2 id="continue-title">{zh?'继续读下去':'Continue the thread'}</h2>
+  {(nextInTopic || related.length > 0) && <section class="continue-reading" aria-labelledby="continue-title"><p class="eyebrow">{zh?'读到这里，还可以':'Keep reading'}</p><h2 id="continue-title">{zh?'继续读下去':'Continue the thread'}</h2>
     {nextInTopic && <div class="next-piece"><p>{zh?'本专题下一篇':'Next in this topic'}</p><h3><a href={postHref(lang,postSlug(nextInTopic))}>{nextInTopic.data.title} →</a></h3><p>{nextInTopic.data.recommendation ?? nextInTopic.data.description}</p></div>}
     {related.length > 0 && <ul>{related.map(post => <BlogCard post={post} lang={lang} />)}</ul>}
-    <div class="continue-links">{topic && <a href={dossierHref(lang,topic.slug)}>{zh ? `专题导读：${topic.title}` : `Reading guide: ${topic.title}`} →</a>}<a href={blogHref(lang)}>{zh?'回到全部文章':'All writing'} →</a></div>
-    <p class="follow-note">{zh?'有新文章时，通过 RSS 继续关注。':'Follow new pieces via RSS.'} <a href={zh?'/zh/subscribe':'/subscribe'}>{zh?'订阅 RSS':'Subscribe'} ↗</a></p>
-  </section>
+  </section>}
   <Newsletter lang={lang} />
 </Layout>
 <script>
@@ -139,6 +137,6 @@ const related = (await getPosts(lang)).filter(p => p.id !== post.id && p.data.ki
   .article-meta { display:flex; flex-wrap:wrap; gap:18px; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); margin-top:24px; }.article-meta a { color:var(--foreground); }.translation { display:inline-block; margin-top:16px; font-family:var(--font-sans); font-size:12px; }.draft-note { padding:12px; background:var(--muted); font-size:14px; }
   post-banner { display:block; margin-bottom:32px; }post-banner :global(img) { width:100%; height:auto; }.endnote { border-top:1px solid var(--border); padding-top:24px; margin-top:36px; }
   .article-details { border-top:1px solid var(--border); padding-top:24px; margin-top:40px; font-family:var(--font-sans); font-size:12px; color:var(--muted-foreground); }.details-meta,.tags { display:flex; flex-wrap:wrap; gap:14px; line-height:1.8; }.tags { margin-top:18px; }.tags a { color:var(--muted-foreground); }.article-tools { margin-top:24px; }.article-tools summary { cursor:pointer; width:fit-content; }.article-tools>div { display:flex; gap:24px; flex-wrap:wrap; margin-top:18px; }.article-tools button { cursor:pointer; color:var(--accent); }.copy-status { margin-top:12px; }
-  .continue-reading { border-top:1px solid var(--border); padding-top:32px; margin-top:40px; }.continue-reading h2 { font-size:28px; margin-top:12px; }.next-piece { margin-top:24px; padding:24px; background:var(--muted); }.next-piece>p { font-size:14px; color:var(--muted-foreground); line-height:1.8; }.next-piece h3 { font-size:23px; line-height:1.5; margin-block:14px; }.next-piece h3 a { color:var(--foreground); }.continue-links { display:flex; flex-direction:column; align-items:start; gap:14px; font-size:14px; margin-top:26px; }.follow-note { margin-top:32px; font-size:14px; color:var(--muted-foreground); line-height:1.8; }
+  .continue-reading { border-top:1px solid var(--border); padding-top:32px; margin-top:40px; }.continue-reading h2 { font-size:28px; margin-top:12px; }.next-piece { margin-top:24px; padding:24px; background:var(--muted); }.next-piece>p { font-size:14px; color:var(--muted-foreground); line-height:1.8; }.next-piece h3 { font-size:23px; line-height:1.5; margin-block:14px; }.next-piece h3 a { color:var(--foreground); }
   @media(max-width:600px) { .breadcrumb { margin-bottom:24px; }.article-meta { gap:14px; } }
 </style>

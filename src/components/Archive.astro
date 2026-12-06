@@ -1,4 +1,6 @@
 ---
+import SearchCard from "@/components/SearchCard.astro"
+import { getSearchEntries } from "@/lib/search-entries"
 import BlogCard from "@/components/BlogCard.astro"
 import { postDescription, getPosts, postSlug } from "@/lib/content"
 import { dossierFor, dossierCatalog } from "@/lib/dossiers"
@@ -9,15 +11,16 @@ const posts = [...await getPosts('zh'), ...await getPosts('en')].sort((a,b) => b
 const years = [...new Set(posts.map(post => String(post.data.date.getUTCFullYear())))].sort().reverse()
 const topics = dossierCatalog.filter(topic => posts.some(post => dossierFor(post.data.dossier)?.slug === topic.slug))
 const tags = [...new Set(posts.flatMap(post => post.data.tags ?? []))].sort((a,b) => a.localeCompare(b, lang))
-const fallback = posts.map(post => ({ title:post.data.title, description:postDescription(post), tags:post.data.tags ?? [], text:'', date:post.data.date.toISOString(), year:String(post.data.date.getUTCFullYear()), kind:post.data.kind, lang:post.data.lang, topic:dossierFor(post.data.dossier)?.slug ?? '', url:postHref(post.data.lang, postSlug(post)) }))
+const extra = searchPage ? (await getSearchEntries()).filter(entry => !["essay", "note", "signal"].includes(entry.kind)) : []
+const fallback = [...posts.map(post => ({ title:post.data.title, description:postDescription(post), tags:post.data.tags ?? [], text:'', date:post.data.date.toISOString(), year:String(post.data.date.getUTCFullYear()), kind:post.data.kind, lang:post.data.lang, topic:dossierFor(post.data.dossier)?.slug ?? '', url:postHref(post.data.lang, postSlug(post)) })), ...extra]
 ---
 <section class="archive" data-lang={lang} data-search-page={searchPage}>
-  <header class="page-heading"><p class="eyebrow">{zh ? '文章与随想' : 'Articles & thoughts'}</p><h1>{searchPage ? (zh ? '搜索文章与随想' : 'Search articles & thoughts') : (zh ? '文章' : 'Writing')}</h1><p>{zh ? '按兴趣慢慢读，也可以找回记得的那句话。' : 'Follow an interest, or find a sentence you remember.'}</p></header>
+  <header class="page-heading"><p class="eyebrow">{searchPage ? (zh ? '全站内容' : 'Across the site') : (zh ? '文章与随想' : 'Articles & thoughts')}</p><h1>{searchPage ? (zh ? '搜索' : 'Search') : (zh ? '文章' : 'Writing')}</h1><p>{searchPage ? (zh ? '查找文章、随想、项目、专题和选题。' : 'Find articles, thoughts, projects, topics, and ideas.') : (zh ? '按兴趣慢慢读，也可以找回记得的那句话。' : 'Follow an interest, or find a sentence you remember.')}</p></header>
   <p class="archive-link"><a href={zh ? '/zh/archive/' : '/archive/'}>{zh ? '按年份浏览文章与随想 →' : 'Browse all entries by year →'}</a></p>
   <form class="filters" role="search" method="get">
     <label class="search-label" for="archive-search">{zh ? '搜索标题、正文或关键词' : 'Search titles, text, or keywords'}</label>
     <div class="search-field"><input type="search" id="archive-search" name="q" placeholder={zh ? '例如：文凭、ADP、工作' : 'For example: diploma, ADP, work'} autocomplete="off" /><button type="submit">{zh ? '搜索' : 'Search'} ↗</button></div>
-    <fieldset class="kind-options"><legend class="sr-only">{zh ? '内容类型' : 'Content type'}</legend>{[['articles',zh?'文章':'Articles'],['signal',zh?'随想':'Thoughts'],['all',zh?'全部':'All']].map(([value,label]) => <label><input type="radio" name="kind" value={value} checked={value === (searchPage ? 'all' : 'articles')} /><span>{label}</span></label>)}</fieldset>
+    <fieldset class="kind-options"><legend class="sr-only">{zh ? '内容类型' : 'Content type'}</legend>{[['articles',zh?'文章':'Articles'],['signal',zh?'随想':'Thoughts'],...(searchPage ? [['project',zh?'项目':'Projects'],['topic',zh?'专题':'Topics'],['idea',zh?'选题':'Ideas']] : []),['all',zh?'全部':'All']].map(([value,label]) => <label><input type="radio" name="kind" value={value} checked={value === (searchPage ? 'all' : 'articles')} /><span>{label}</span></label>)}</fieldset>
     <div class="topic-options"><label for="archive-topic">{zh ? '主题' : 'Topic'}</label><select id="archive-topic" name="topic"><option value="">{zh ? '全部主题' : 'All topics'}</option>{topics.map(topic => <option value={topic.slug}>{topic[lang].title}</option>)}</select></div>
     <details class="more-filters"><summary>{zh ? '更多筛选' : 'More filters'}</summary><div>
       {tags.length > 0 && <label for="archive-tag">{zh ? '标签' : 'Tag'}<select id="archive-tag" name="tag"><option value="">{zh ? '全部标签' : 'All tags'}</option>{tags.map(tag => <option value={tag}>{tag}</option>)}</select></label>}
@@ -27,10 +30,10 @@ const fallback = posts.map(post => ({ title:post.data.title, description:postDes
   </form>
   <noscript><p class="notice">{zh ? '搜索与筛选需要 JavaScript。你仍然可以浏览下面的文章。' : 'Search and filters need JavaScript. All articles below remain readable.'}</p></noscript>
   <p id="search-notice" class="notice" hidden></p>
-  <div class="results-heading"><p id="archive-count" role="status" aria-live="polite">{zh ? `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length} 条内容` : `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length} pieces`}</p><button type="button" id="clear-filters" hidden>{zh ? '清除全部条件' : 'Clear all filters'}</button></div>
+  <div class="results-heading"><p id="archive-count" role="status" aria-live="polite">{zh ? `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length + extra.filter(entry=>entry.lang===lang).length} 条内容` : `${posts.filter(post=>post.data.lang===lang && (searchPage || post.data.kind !== 'signal')).length + extra.filter(entry=>entry.lang===lang).length} pieces`}</p><button type="button" id="clear-filters" hidden>{zh ? '清除全部条件' : 'Clear all filters'}</button></div>
   <div id="active-filters" aria-label={zh ? '已选条件' : 'Active filters'}></div>
   <div id="archive-empty" hidden><h2>{zh ? '暂时没有找到匹配的内容。' : 'No matching pieces yet.'}</h2><p>{zh ? '试着换一个关键词，或移除上面的筛选条件。' : 'Try another keyword or remove a filter above.'}</p><button type="button" data-reset>{zh ? '重置筛选' : 'Reset filters'}</button></div>
-  <ul id="archive-list">{posts.map(post => <BlogCard post={post} lang={post.data.lang} searchable hidden={post.data.lang !== lang || (!searchPage && post.data.kind === 'signal')} />)}</ul>
+  <ul id="archive-list">{posts.map(post => <BlogCard post={post} lang={post.data.lang} searchable hidden={post.data.lang !== lang || (!searchPage && post.data.kind === 'signal')} />)}{extra.map(entry => <SearchCard entry={entry} hidden={entry.lang !== lang} />)}</ul>
   <script type="application/json" id="archive-fallback" set:html={JSON.stringify(fallback).replaceAll('<', '\\u003c')} />
 </section>
 <script>
@@ -93,7 +96,7 @@ const fallback = posts.map(post => ({ title:post.data.title, description:postDes
       const button = document.createElement('button')
       button.type = 'button'
       const select = form.querySelector<HTMLSelectElement>(`[name="${key === 'lang' ? 'language' : key}"]`)
-      const label = key === 'kind' ? (value === 'articles' ? (zh?'文章':'Articles') : value === 'signal' ? (zh?'随想':'Thoughts') : (zh?'全部':'All')) : select?.selectedOptions?.[0]?.textContent || value
+      const label = key === 'kind' ? (form.querySelector<HTMLInputElement>(`[name="kind"][value="${value}"]`)?.closest('label')?.textContent?.trim() || value) : select?.selectedOptions?.[0]?.textContent || value
       button.textContent = `${names[key]}：${label} ×`
       button.setAttribute('aria-label', `${zh ? '移除' : 'Remove'} ${names[key]}：${label}`)
       button.addEventListener('click', () => { filters[key] = key === 'lang' ? lang : key === 'kind' ? defaultKind : ''; syncForm(); update(true) })
@@ -121,7 +124,8 @@ const fallback = posts.map(post => ({ title:post.data.title, description:postDes
     try {
       const response = await fetch('/search.json')
       if (!response.ok) throw new Error('index')
-      const index = await response.json()
+      const loaded = await response.json()
+      const index = root.dataset.searchPage === 'true' ? loaded : loaded.filter(post => ['essay','note','signal'].includes(post.kind))
       // Keep local preview entries visible when using the public full-text index.
       const indexed = new Set(index.map(post => post.url))
       posts = [...index, ...posts.filter(post => !indexed.has(post.url))]

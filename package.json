@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "new-post": "node scripts/new-post.mjs",
-    "check": "node --test scripts/markdown-regression.test.mjs scripts/language-routes.test.mjs && npm run build && node scripts/check-build.mjs && node --test scripts/journal-regression.test.mjs scripts/reader-upgrades.test.mjs scripts/content-formats.test.mjs scripts/site-search.test.mjs scripts/reading-preview.test.mjs scripts/language-build.test.mjs",
+    "check": "node --test scripts/check-build.test.mjs scripts/reading-preview-isolation.test.mjs scripts/markdown-regression.test.mjs scripts/language-routes.test.mjs && npm run build && node scripts/check-build.mjs && node --test scripts/journal-regression.test.mjs scripts/reader-upgrades.test.mjs scripts/content-formats.test.mjs scripts/site-search.test.mjs scripts/reading-preview.test.mjs scripts/language-build.test.mjs",
     "format": "biome format --write .",
     "format:check": "biome format ."
   },

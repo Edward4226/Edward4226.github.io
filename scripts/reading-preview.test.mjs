@@ -6,6 +6,6 @@ test('普通构建不生成本地选稿页，也不把其入口或内容加入�
   assert.equal(existsSync('dist/zh/preview/reading'),false,'本地未发布稿必须显式启用才能生成')
   for(const path of ['dist/zh/index.html','dist/search.json','dist/zh/rss.xml','dist/zh/rss/articles.xml','dist/zh/rss/thoughts.xml','dist/sitemap-0.xml']) {
     const content = readFileSync(path,'utf8')
-    assert.doesNotMatch(content,/\/preview\/reading|本地选稿|\/blog\/(?:buyers-before-production|choice-and-inventory)(?:[\/".?#]|$)/)
+    assert.doesNotMatch(content,/\/preview\/reading(?:[\/"?#\s<]|$)/)
   }
 })
